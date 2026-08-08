@@ -228,10 +228,17 @@ function ImageSlideshow({ images, priority = false }: { images: { src: string; a
       aria-roledescription="carousel"
       aria-label="Client success photos"
     >
-      {images.map((img, i) => (
+      {images.map((img, i) => {
+        // Hero photos under /images/ have a 640w sibling (name-640.webp); let the
+        // browser pull the small one on phones/1x and the full one on retina.
+        const responsive = img.src.startsWith("/images/") && img.src.endsWith(".webp");
+        const small = responsive ? img.src.slice(0, -5) + "-640.webp" : img.src;
+        return (
         <img
           key={img.src}
           src={img.src}
+          srcSet={responsive ? `${small} 640w, ${img.src} 1280w` : undefined}
+          sizes={responsive ? "(min-width: 768px) 640px, 100vw" : undefined}
           alt={img.alt}
           loading={priority && i === 0 ? "eager" : "lazy"}
           fetchPriority={priority && i === 0 ? "high" : "auto"}
@@ -243,7 +250,8 @@ function ImageSlideshow({ images, priority = false }: { images: { src: string; a
             i === active ? "opacity-100 duration-700" : "opacity-0 duration-500"
           )}
         />
-      ))}
+        );
+      })}
 
       {count > 1 && (
         <>
