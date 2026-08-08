@@ -181,7 +181,7 @@ export function StackSection({ items }: StackSectionProps) {
  * photo renders statically with no controls. */
 const SLIDE_DWELL_MS = 5000;
 
-function ImageSlideshow({ images }: { images: { src: string; alt: string }[] }) {
+function ImageSlideshow({ images, priority = false }: { images: { src: string; alt: string }[]; priority?: boolean }) {
   const count = images.length;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -233,8 +233,8 @@ function ImageSlideshow({ images }: { images: { src: string; alt: string }[] }) 
           key={img.src}
           src={img.src}
           alt={img.alt}
-          loading={i === 0 ? "eager" : "lazy"}
-          fetchPriority={i === 0 ? "high" : "auto"}
+          loading={priority && i === 0 ? "eager" : "lazy"}
+          fetchPriority={priority && i === 0 ? "high" : "auto"}
           decoding="async"
           aria-hidden={i !== active}
           className={cn(
@@ -397,7 +397,7 @@ function StackItemRow({ item, index, isReversed }: StackItemRowProps) {
                 Provide 4:3 source images (e.g. 1600×1200) and object-cover shows
                 them whole — zero cropping. Slideshow when several, static for one. ── */
           <div className="w-full overflow-hidden rounded-2xl ring-1 ring-border-soft bg-page aspect-[4/3]">
-            <ImageSlideshow images={photos} />
+            <ImageSlideshow images={photos} priority={index === 0} />
           </div>
         ) : (
           /* Surface (background container) */
