@@ -1,0 +1,47 @@
+name: Deploy consult frontend
+
+# Builds the site on GitHub's runners (never on the shared server) and rsyncs the
+# built dist/ into the live folder as the limited `deploy` user. Only this repo
+# has this workflow, so only this project auto-deploys.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+concurrency:
+  group: deploy-consult-frontend
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # Only the company repo holds the deploy secrets — skip on the personal mirror.
+    if: github.repository == 'Exxonim/exxonim-consult-frontend'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy dist to server
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          SSH_HOST: ${{ secrets.DEPLOY_HOST }}
+          SSH_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
+            dist/ "$SSH_USER@$SSH_HOST:/opt/prod/exxonim-consult-frontend/"
