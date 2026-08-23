@@ -444,7 +444,7 @@ export interface CareerPageContent {
     description: string;
     /**
      * BACKEND/ADMIN: Banner image URL for the career page hero.
-     * NOTE: currently UNUSED — the hero renders a CSS-only decorative card and
+     * NOTE: currently UNUSED - the hero renders a CSS-only decorative card and
      * never reads this field. Kept optional for a future CMS-driven banner; if
      * wired up, upload a ~1344×768 WebP and render it with a dark overlay.
      */

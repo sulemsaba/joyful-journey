@@ -76,7 +76,7 @@ export function useMobileMenuFocusTrap(
       const lastElement = focusableElements[focusableElements.length - 1];
 
       // Focus drifted outside the open menu (e.g. the initial focus was
-      // interrupted) — pull it back in instead of letting Tab walk the page.
+      // interrupted) - pull it back in instead of letting Tab walk the page.
       if (!(document.activeElement && panel.contains(document.activeElement))) {
         event.preventDefault();
         firstElement.focus();

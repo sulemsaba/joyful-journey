@@ -1,5 +1,5 @@
 /**
- * Content Version Hook — event-driven cache invalidation.
+ * Content Version Hook - event-driven cache invalidation.
  *
  * Polls the backend /api/v1/content-version endpoint every 30 seconds
  * and compares the returned version against the previously known value.
@@ -42,12 +42,12 @@ export function useContentVersion() {
   const query = useQuery({
     queryKey: ["content-version"],
     queryFn: fetchContentVersion,
-    // Poll aggressively — 30s matches the default staleTime
+    // Poll aggressively - 30s matches the default staleTime
     refetchInterval: 1000 * 30,
-    // Don't cache this in localStorage — we want fresh version on every load
+    // Don't cache this in localStorage - we want fresh version on every load
     gcTime: 0,
     staleTime: 0,
-    // Don't retry on failure — just wait for next poll interval
+    // Don't retry on failure - just wait for next poll interval
     retry: false,
   });
 
@@ -56,23 +56,23 @@ export function useContentVersion() {
   useEffect(() => {
     if (!query.data?.version) return;
 
-    // First successful fetch — just store the version, no busting needed
+    // First successful fetch - just store the version, no busting needed
     if (!initialized.current) {
       initialized.current = true;
       storedVersion = query.data.version;
       return;
     }
 
-    // Version changed — admin published new content
+    // Version changed - admin published new content
     if (storedVersion !== null && storedVersion !== currentVersion) {
-      // 1. Invalidate ALL queries — triggers background refetch
+      // 1. Invalidate ALL queries - triggers background refetch
       queryClient.invalidateQueries();
 
-      // 2. Clear localStorage cache — next page load gets fresh data
+      // 2. Clear localStorage cache - next page load gets fresh data
       try {
         localStorage.removeItem("exxonim-query-cache");
       } catch {
-        // localStorage unavailable — ignore
+        // localStorage unavailable - ignore
       }
 
       // 3. Store the new version

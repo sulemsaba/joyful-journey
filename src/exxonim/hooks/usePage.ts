@@ -61,7 +61,7 @@ export function usePage<TContent = Record<string, unknown>>(slug: string) {
       return mapPage(raw) as PageRecord<TContent>;
     },
     placeholderData: fallback,
-    staleTime: 1000 * 60 * 5, // 5 minutes — pages change via admin
+    staleTime: 1000 * 60 * 5, // 5 minutes - pages change via admin
     retry: (failureCount, error) => {
       const status = (error as { response?: { status?: number } } | null)?.response?.status;
       if (status === 404) return false;
@@ -76,7 +76,7 @@ export function usePage<TContent = Record<string, unknown>>(slug: string) {
   // IMPORTANT: We check `query.data?.content` explicitly because persistQueryClient
   // can restore a stale cached object where `content` is undefined/null (e.g., from
   // a prior session where the page didn't exist in the DB). In that case, `query.data`
-  // is truthy but `content` is missing — the simple `query.data ?? fallback` check
+  // is truthy but `content` is missing - the simple `query.data ?? fallback` check
   // would NOT trigger the fallback. This caused: "Cannot destructure property
   // 'overview' of 'page.content' as it is undefined."
   const hasValidContent = query.data && query.data.content != null;

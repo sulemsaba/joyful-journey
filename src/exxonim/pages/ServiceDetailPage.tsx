@@ -72,7 +72,7 @@ export function ServiceDetailPage() {
       : [
           { q: `How long does ${service.title.toLowerCase()} take?`, a: 'Timelines depend on the service type and authority processing speed. We track every submission and follow up proactively so you always know where things stand.' },
           { q: 'What documents do I need to provide?', a: 'We send you a customized checklist after your initial consultation. Most services require identification, proof of address, and service-specific documents.' },
-          { q: 'How do I track the progress?', a: 'You receive a tracking code after submission. Use it on our Track Consultation page to see real-time milestone updates — no login required.' },
+          { q: 'How do I track the progress?', a: 'You receive a tracking code after submission. Use it on our Track Consultation page to see real-time milestone updates - no login required.' },
           { q: 'What does this cost?', a: 'Pricing depends on your segment and package. Check the Packages section or contact us for a custom quote.' },
         ];
 
@@ -332,7 +332,7 @@ export function ServiceDetailPage() {
       )}
 
       {/* ──────────────────────────────────────────────────────────────
-       *  SECTION 6: Final CTA — unified teal banner.
+       *  SECTION 6: Final CTA - unified teal banner.
        * ────────────────────────────────────────────────────────────── */}
       <UnifiedCtaSection
         ariaLabel="Book a consultation"

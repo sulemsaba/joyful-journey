@@ -79,7 +79,7 @@ interface DesktopNavigationProps {
 
 const navLinkBase =
   "relative inline-flex items-center justify-center h-9 px-3.5 text-sm font-semibold text-text rounded-full transition-colors hover:bg-accent-soft";
-/* Active page: teal text on a soft teal pill — unmistakable against the plain
+/* Active page: teal text on a soft teal pill - unmistakable against the plain
  * hover wash (text-accent alone read as "no active state"). */
 const navLinkActive = "bg-accent-soft text-accent font-bold";
 

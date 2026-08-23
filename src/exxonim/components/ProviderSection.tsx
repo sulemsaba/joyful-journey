@@ -65,7 +65,7 @@ function resolveLogoSrc(src: string): string {
 
 export function ProviderSection({ content }: ProviderSectionProps) {
   // Repeat logos for seamless infinite scroll.
-  // 10 logos × 3 = 30 items — guarantees the first half (15 items)
+  // 10 logos × 3 = 30 items - guarantees the first half (15 items)
   // exceeds any viewport width so translateX(-50%) never shows a gap,
   // even on ultrawide monitors.
   const repeatCount = 3;
@@ -101,7 +101,7 @@ export function ProviderSection({ content }: ProviderSectionProps) {
        *    low opacity) by default and reveal full color on hover.
        */}
 
-      {/* Header — kicker + title come from content (page record / fallback),
+      {/* Header - kicker + title come from content (page record / fallback),
           so marketing can update the claim without a code deploy. */}
       <div className="px-6 pt-6 pb-2 md:pt-10 md:pb-3 text-center">
         <p className="m-0 text-xs font-extrabold uppercase tracking-[0.14em] text-accent">
@@ -120,7 +120,7 @@ export function ProviderSection({ content }: ProviderSectionProps) {
        * Each logo container uses `px-*` (horizontal padding) instead of a
        * fixed width. This ensures consistent visual spacing around every
        * logo regardless of its aspect ratio. A small logo doesn't leave
-       * dead space in a wide fixed-width box — it shrink-wraps naturally.
+       * dead space in a wide fixed-width box - it shrink-wraps naturally.
        *
        * The `gap-*` on the track is removed because the padding on each
        * container already provides the inter-logo spacing. Together, the
@@ -155,13 +155,13 @@ export function ProviderSection({ content }: ProviderSectionProps) {
                   height="64"
                   /* Eager (not lazy): the 3 marquee copies are the same 10 small
                      files, so loading them upfront keeps every logo's width stable
-                     as it scrolls in — a lazy load mid-scroll shifts widths and
+                     as it scrolls in - a lazy load mid-scroll shifts widths and
                      makes the marquee jump / scroll inconsistently. */
                   loading="eager"
                   fetchPriority="low"
                   decoding="async"
                   onError={(event) => {
-                    // A failed logo simply disappears — never show a placeholder.
+                    // A failed logo simply disappears - never show a placeholder.
                     const img = event.currentTarget;
                     const item = img.closest(".provider-logo-item") as HTMLElement | null;
                     if (item) item.style.display = "none";

@@ -69,7 +69,7 @@ export function mapBlogCategory(
 
 /**
  * BlogArticleContent declares introduction/highlights/sections as required, but the
- * value arrives from JSON — the API or a Layer-3 snapshot can omit or null any of
+ * value arrives from JSON - the API or a Layer-3 snapshot can omit or null any of
  * them. TypeScript then believes reads like `content.sections.length` are safe when
  * they are not, so guarantee the shape once here rather than at each reader.
  */

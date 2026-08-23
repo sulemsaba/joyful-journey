@@ -51,7 +51,7 @@ export function ServiceCatalogSection({ heroEyebrow, heroTitle }: ServiceCatalog
   }, [allServices]);
 
   // Show the four known categories first (in their fixed order), then ANY other
-  // category that appears in the data — so a newly-added category shows up here
+  // category that appears in the data - so a newly-added category shows up here
   // automatically instead of being hidden by a hard-coded list.
   const categoryList = useMemo(() => {
     const known = CATEGORY_ORDER.filter((c) => (groupedServices[c] ?? []).length > 0);
@@ -98,7 +98,7 @@ export function ServiceCatalogSection({ heroEyebrow, heroTitle }: ServiceCatalog
 
               return (
                 <div key={categoryName} data-reveal>
-                  {/* Category heading — left teal rule */}
+                  {/* Category heading - left teal rule */}
                   <h2
                     className="text-text font-semibold mb-6"
                     style={{
@@ -112,7 +112,7 @@ export function ServiceCatalogSection({ heroEyebrow, heroTitle }: ServiceCatalog
                     {categoryName}
                   </h2>
 
-                  {/* Horizontal scroll rail — cards keep full, auto-height content
+                  {/* Horizontal scroll rail - cards keep full, auto-height content
                       (no clipped deliverables); they just scroll sideways. */}
                   <div
                     className="flex gap-6 overflow-x-auto pb-3 snap-x snap-mandatory"
@@ -151,7 +151,7 @@ export function ServiceCatalogSection({ heroEyebrow, heroTitle }: ServiceCatalog
 }
 
 /* ═══════════════════════════════════════════════════════════════
- * ServiceCard — always-visible card (icon + category + title + blurb +
+ * ServiceCard - always-visible card (icon + category + title + blurb +
  * up to 4 deliverables + Get Started / Details). Auto height so nothing
  * clips; the whole card links to the detail page, buttons sit above it.
  * ═══════════════════════════════════════════════════════════════ */
@@ -179,7 +179,7 @@ function ServiceCard({
       {/* Whole-card link → service detail (buttons sit above it). */}
       <SmartLink
         to={detailLink}
-        aria-label={`${service.title} — view details`}
+        aria-label={`${service.title} - view details`}
         className="absolute inset-0 z-0 rounded-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7fbcc1] focus-visible:ring-inset"
       >
         <span />
@@ -217,7 +217,7 @@ function ServiceCard({
         )}
       </div>
 
-      {/* Buttons — above the whole-card link. */}
+      {/* Buttons - above the whole-card link. */}
       <div className="pointer-events-auto relative z-[1] mt-6 flex gap-2.5">
         <button
           type="button"

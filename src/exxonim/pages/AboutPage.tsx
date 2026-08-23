@@ -13,7 +13,7 @@ import { fallbackAboutPage } from '@/exxonim/content/fallbackPublicContent';
 const AUDIENCE_ICONS = [User, Building2, Globe, HeartHandshake, Landmark];
 
 /**
- * About is intentionally STATIC — it is not admin-managed and does not read from
+ * About is intentionally STATIC - it is not admin-managed and does not read from
  * the backend. This copy is the source of truth; edit it here.
  *
  * The `pages/about` DB row holds an older, thinner seed (2 audiences and 2
@@ -238,7 +238,7 @@ export function AboutPage() {
       )}
 
       {/* ──────────────────────────────────────────────────────────────
-       *  SECTION 5: CTA — unified teal banner.
+       *  SECTION 5: CTA - unified teal banner.
        * ────────────────────────────────────────────────────────────── */}
       <UnifiedCtaSection
         ariaLabel="Get started with Exxonim"

@@ -14,10 +14,10 @@ import { getHomeBlogPosts } from "@/exxonim/utils/blog";
 import { fallbackHomePage } from "@/exxonim/content/fallbackPublicContent";
 
 /**
- * Homepage — hero, stack cards, and provider logos are static (hardcoded).
+ * Homepage - hero, stack cards, and provider logos are static (hardcoded).
  * Blog posts in the insights section are dynamic (API-driven).
  *
- * No API call for page content — the homepage always renders instantly
+ * No API call for page content - the homepage always renders instantly
  * with the approved content from a_content.md decisions.
  */
 export function HomePage() {

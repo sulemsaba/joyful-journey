@@ -181,7 +181,7 @@ function CategoryFilter({
       aria-label="Blog categories"
       style={{ scrollbarWidth: 'none' }}
     >
-      {/* "All" button — pinned, always visible (no mask on the left) */}
+      {/* "All" button - pinned, always visible (no mask on the left) */}
       {categories.map((cat, index) => {
         const isActive = selectedCategory === cat.id;
         const isAllButton = cat.id === "all";
@@ -359,7 +359,7 @@ export function ResourcesPage() {
     excludeSlugs: topSectionSlugs,
   });
 
-  // Apply search filter on top of category filter — matches title, excerpt,
+  // Apply search filter on top of category filter - matches title, excerpt,
   // category AND the full article body (see getBlogSearchText).
   const searchFilteredPosts = useMemo(() => {
     if (!isSearchActive) return categoryFilteredPosts;
@@ -454,7 +454,7 @@ export function ResourcesPage() {
              * Mobile: vertical stack of compact horizontal cards (all 3 visible, no scroll)
              * Desktop: 3-column grid of centered cards */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 md:pb-16">
-              {/* Mobile: vertical stack — compact footer-teal rows. */}
+              {/* Mobile: vertical stack - compact footer-teal rows. */}
               <div className="flex flex-col gap-2.5 sm:hidden">
                 {RESOURCE_CARDS.map((card) => (
                   <SmartLink
@@ -478,7 +478,7 @@ export function ResourcesPage() {
                 ))}
               </div>
 
-              {/* Desktop: 3-column grid — compact, footer-teal quick-access cards. */}
+              {/* Desktop: 3-column grid - compact, footer-teal quick-access cards. */}
               <div className="hidden sm:grid grid-cols-3 gap-3.5">
                 {RESOURCE_CARDS.map((card) => (
                   <SmartLink
@@ -518,7 +518,7 @@ export function ResourcesPage() {
                     it, so the big hero card and the 3 stacked rail rows are always
                     the exact same total height (aligned top and bottom). */}
                 <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr] lg:gap-5 items-stretch">
-                  {/* Hero post — image-dominant, byline/title overlaid on a scrim */}
+                  {/* Hero post - image-dominant, byline/title overlaid on a scrim */}
                   <SmartLink
                     href={resourceArticlePath(heroPost!.slug)}
                     aria-label={heroPost!.title}
@@ -567,7 +567,7 @@ export function ResourcesPage() {
                     </div>
                   </SmartLink>
 
-                  {/* Trending rail — 3 borderless rows split by thin divider
+                  {/* Trending rail - 3 borderless rows split by thin divider
                       lines, spread with space-between so the first row's top and
                       the last row's bottom align with the hero (same height level). */}
                   <aside className="flex flex-col justify-between lg:h-full" aria-label={page.content.trending_label ?? "Trending articles"}>
@@ -644,7 +644,7 @@ export function ResourcesPage() {
                 </div>
               ) : null}
 
-              {/* Pagination — appears after first "See more" click if multiple pages exist */}
+              {/* Pagination - appears after first "See more" click if multiple pages exist */}
               {showPagination && (
                 <nav className="flex items-center justify-center gap-2 mt-8" aria-label="Article pages">
                   {/* Prev button */}

@@ -5,11 +5,11 @@ import { formatBlogDate, getAuthorInitials } from "@/exxonim/utils/blog";
 import { SmartLink } from "./primitives/SmartLink";
 
 /**
- * BlogCard — the single, shared blog card used by BOTH the Resources grid
+ * BlogCard - the single, shared blog card used by BOTH the Resources grid
  * and the Home "Latest insights" rail. One implementation, so the two
  * surfaces can never drift apart again.
  *
- * EQUAL HEIGHT — every card is the same size regardless of content:
+ * EQUAL HEIGHT - every card is the same size regardless of content:
  *   - `h-full` + `flex flex-col` → the card fills its grid cell / rail slot,
  *     so a stretching grid or flex row makes every card in a row match.
  *   - Title and excerpt each hold a FIXED 2-line box (`line-clamp-2` +
@@ -20,7 +20,7 @@ import { SmartLink } from "./primitives/SmartLink";
  *   - Footer pinned with `mt-auto` → the author + "Read" row lines up across
  *     every card.
  *
- * IMAGES — when a post has no cover, OR the cover URL fails to load, a branded
+ * IMAGES - when a post has no cover, OR the cover URL fails to load, a branded
  * monogram placeholder shows instead of a broken-image glyph (the placeholder
  * sits underneath and the <img> hides itself onError).
  */

@@ -1,14 +1,14 @@
 /**
- * ServiceInquiryModal — quick inquiry that opens straight from a service card's
+ * ServiceInquiryModal - quick inquiry that opens straight from a service card's
  * "Get Started" button. We already know which service they want (it's the card
- * they clicked), so we ask for the minimum — name + phone — and create the
+ * they clicked), so we ask for the minimum - name + phone - and create the
  * inquiry right here instead of sending them to the full contact form.
  *
  * UX:
  *   - Desktop: centered modal with backdrop
  *   - Mobile: bottom sheet that slides up
  *   - Two fields only (name + phone); the exact service rides along in the payload
- *   - Clean confirmation state (no tracking code — a pre-case inquiry doesn't have one)
+ *   - Clean confirmation state (no tracking code - a pre-case inquiry doesn't have one)
  *
  * Mirrors the look of PlanInquiryModal (pricing) but is service-scoped.
  */
@@ -17,12 +17,13 @@ import { createPortal } from "react-dom";
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { X, Check } from "lucide-react";
+import { X } from "lucide-react";
 import { submitPublicConsultation } from "@/exxonim/services/consultationService";
 import { resolveServiceContext } from "@/exxonim/utils/serviceCta";
 import { cn } from "@/exxonim/utils/cn";
 import { PhoneInput } from "./PhoneInput";
 import { SmartLink } from "./primitives/SmartLink";
+import { SuccessCheck } from "./primitives/SuccessCheck";
 import { routes } from "@/exxonim/routes";
 
 function createIdempotencyKey() {
@@ -57,6 +58,9 @@ export function ServiceInquiryModal({
   const [phoneValid, setPhoneValid] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+
+  const MIN_LOADING_MS = 1200;
 
   /* Reset when (re)opened */
   useEffect(() => {
@@ -89,16 +93,26 @@ export function ServiceInquiryModal({
     return () => window.removeEventListener("keydown", handler);
   }, [open, onClose]);
 
+  /* Auto-close after success so the user proceeds without clicking "Done".
+     No toast needed - the inline confirmation is the proof. */
+  useEffect(() => {
+    if (!submitted) return;
+    const timer = setTimeout(() => onClose(), 3000);
+    return () => clearTimeout(timer);
+  }, [submitted, onClose]);
+
   const submissionMutation = useMutation({ mutationFn: submitPublicConsultation });
   const isSubmitting = submissionMutation.isPending;
 
   const label = serviceTitle || "this service";
-  const canSubmit = fullName.trim().length > 1 && phoneValid && !isSubmitting;
+  const canSubmit = fullName.trim().length > 1 && phoneValid && !isSending;
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!canSubmit) return;
     setSubmitError(null);
+    setIsSending(true);
+    const startedAt = Date.now();
     // Keep the coarse support-area code available for the admin's mapping,
     // but the exact service title is what lands on the inquiry.
     const ctx = resolveServiceContext(serviceSlug);
@@ -111,15 +125,20 @@ export function ServiceInquiryModal({
         // Free-text column on the backend; the exact service title shows in the
         // admin inbox instead of a coarse 5-bucket label.
         service_type_code: serviceTitle || ctx?.supportArea || "general_consultation",
-        message: `Quick inquiry from the services page — interested in ${label}.`,
+        message: `Quick inquiry from the services page - interested in ${label}.`,
         idempotency_key: createIdempotencyKey(),
         source_channel: `service_card_${serviceSlug ?? "unknown"}`,
       });
+      const elapsed = Date.now() - startedAt;
+      if (elapsed < MIN_LOADING_MS) {
+        await new Promise((r) => setTimeout(r, MIN_LOADING_MS - elapsed));
+      }
       setSubmitted(true);
-      toast.success(`Request received — we'll reach out about ${label}.`);
     } catch {
       setSubmitError("We couldn't send your request. Please try again, or use the contact page.");
       toast.error("We couldn't send your request. Please try again, or use the contact page.");
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -171,14 +190,12 @@ export function ServiceInquiryModal({
 
         <div className="px-4 pb-6 pt-3 sm:px-6 sm:pb-8 sm:pt-4 lg:px-8 lg:pb-10 overflow-y-auto overscroll-contain">
           {submitted ? (
-            /* Confirmation — no tracking code (a pre-case inquiry has none) */
-            <div className="text-center py-6">
-              <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-accent-soft text-accent mb-4">
-                <Check className="w-7 h-7" strokeWidth={2.5} />
-              </span>
-              <h3 className="text-lg font-bold text-text mb-2">Request received.</h3>
+            /* Confirmation - no tracking code (a pre-case inquiry has none) */
+            <div className="text-center py-6 animate-success-rise">
+              <SuccessCheck className="w-14 h-14 mb-4" />
+              <h3 className="text-lg font-bold text-text mb-2">Your request has been sent.</h3>
               <p className="text-text-muted text-sm">
-                Thanks{fullName.trim() ? `, ${fullName.trim().split(" ")[0]}` : ""} — our team
+                Thanks{fullName.trim() ? `, ${fullName.trim().split(" ")[0]}` : ""} - our team
                 will reach out about <span className="font-semibold text-text">{label}</span>,
                 usually within 1 business day.
               </p>
@@ -203,7 +220,7 @@ export function ServiceInquiryModal({
                   Get started with {label}
                 </h2>
                 <p className="text-xs sm:text-sm text-text-muted mt-1">
-                  Leave your name and number — we&apos;ll reach out within 1 business day.
+                  Leave your name and number - we&apos;ll reach out within 1 business day.
                 </p>
               </div>
 
@@ -262,7 +279,7 @@ export function ServiceInquiryModal({
                     : "bg-border-soft text-text-soft cursor-not-allowed",
                 )}
               >
-                {isSubmitting ? "Sending..." : "Send request"}
+                {isSending ? "Sending..." : "Send request"}
               </button>
 
               <p className="text-xs text-text-soft text-center">
@@ -272,6 +289,7 @@ export function ServiceInquiryModal({
                 </SmartLink>
                 .
               </p>
+              <p className="text-xs text-text-soft text-center mt-2">We reply within 1 business day.</p>
             </form>
           )}
         </div>

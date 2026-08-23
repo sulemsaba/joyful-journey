@@ -123,7 +123,7 @@ export const fallbackHomePage: PageRecord<HomePageContent> = createFallbackPage(
       description:
         "In today's fast-paced world, your focus belongs on your business. Let our experts handle everything from setup to annual filings, keeping you informed every step of the way via SMS, WhatsApp, or email.",
       cta: {
-        // #inquiry lands the visitor on the contact FORM, not the page top —
+        // #inquiry lands the visitor on the contact FORM, not the page top -
         // App.tsx's hash-aware ScrollToTop handles the anchor scroll.
         label: "Start My Registration",
         href: `${routes.contact}#inquiry`,
@@ -151,7 +151,7 @@ export const fallbackHomePage: PageRecord<HomePageContent> = createFallbackPage(
       kicker: "Trusted by organisations across Tanzania",
       title: "120+ Happy Clients",
       /*
-       * ── TRUST-STRIP LOGOS — add / remove partner & client logos here ──
+       * ── TRUST-STRIP LOGOS - add / remove partner & client logos here ──
        *
        * ADD A LOGO: (1) drop the file in `public/clients/`, (2) declare it at the
        *   top of this file (e.g. `const acmeLogo = "/clients/acme.webp";`), then
@@ -159,7 +159,7 @@ export const fallbackHomePage: PageRecord<HomePageContent> = createFallbackPage(
        *   Use opticalWeight "solid" for icon/emblem marks (rendered a touch
        *   smaller so they don't overpower) and "wordmark" for text logos.
        *
-       * HOW MANY — aim for 8–12.
+       * HOW MANY - aim for 8–12.
        *   • MINIMUM ~8: the marquee repeats this list 3× and scrolls by exactly
        *     one copy (see ProviderSection `repeatCount` + the `provider-marquee`
        *     keyframe in globals.css). Fewer than ~8 can leave a visible GAP on
@@ -167,7 +167,7 @@ export const fallbackHomePage: PageRecord<HomePageContent> = createFallbackPage(
        *   • MAXIMUM ~14: more just lengthens the loop and adds eager-loaded
        *     images. Keep it tasteful.
        *
-       * DO NOT add Exxonim's own logo here — this strip is third-party social
+       * DO NOT add Exxonim's own logo here - this strip is third-party social
        *   proof; the brand mark already appears in the header and footer.
        *   (Removed on 2026-07-13 for exactly this reason.)
        */
@@ -820,13 +820,13 @@ const fallbackCompanyInfoSetting = createFallbackSiteSetting<CompanyInfo>(
 const fallbackFooterSetting =
   createFallbackSiteSetting<SiteSettingFooterValue>("footer", fallbackFooter);
 
-// SEO defaults — so page <head> (canonical, meta description, robots, share image)
+// SEO defaults - so page <head> (canonical, meta description, robots, share image)
 // stays correct even when the API and the frozen /fallback JSON are both absent.
 const fallbackSeoDefaultsSetting = createFallbackSiteSetting("seo_defaults", {
   siteName: "Exxonim Consult",
   canonicalBaseUrl: "https://consult.exxonim.tz",
   defaultMetaDescription:
-    "Exxonim Consult — company registration, TIN, licensing, work permits, NGO registration and annual compliance in Tanzania, handled end to end.",
+    "Exxonim Consult - company registration, TIN, licensing, work permits, NGO registration and annual compliance in Tanzania, handled end to end.",
   defaultShareImageUrl: "https://consult.exxonim.tz/og-image.png",
   robotsIndex: true,
   robotsFollow: true,
@@ -931,7 +931,7 @@ const fallbackTermsPage: PageRecord<InfoPageContent> = createFallbackPage(
   }
 );
 
-// NOTE: these are only shown if the API is unreachable — the live content comes
+// NOTE: these are only shown if the API is unreachable - the live content comes
 // from the DB (pages table, editable in admin) via GET /api/v1/pages/{slug}.
 const fallbackPrivacyPage: PageRecord<InfoPageContent> = createFallbackPage(
   "privacy",

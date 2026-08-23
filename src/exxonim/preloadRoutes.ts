@@ -15,6 +15,7 @@
  *     because Vite caches the module after the first import()
  */
 
+import type { ComponentType } from "react";
 import {
   registerRoutePreloader,
   registerPrefixPreloader,
@@ -57,7 +58,7 @@ export const loadTrackConsultationPage = () =>
  * All preload functions for idle-time preloading in App.tsx.
  * Order matters: high-priority pages first.
  */
-export const publicPagePreloaders = [
+export const publicPagePreloaders: Array<() => Promise<{ default: ComponentType<any> }>> = [
   loadAboutPage,
   loadCareerPage,
   loadContactPage,
@@ -79,7 +80,7 @@ export const publicPagePreloaders = [
  * High-priority preloaders - loaded first during idle time.
  * These are the most likely navigation targets.
  */
-export const highPriorityPreloaders = [
+export const highPriorityPreloaders: Array<() => Promise<{ default: ComponentType<any> }>> = [
   loadAboutPage,
   loadServicesPage,
   loadContactPage,

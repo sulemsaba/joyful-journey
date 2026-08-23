@@ -55,7 +55,7 @@ export function ServicesPage() {
    * The search must find exactly what's on the page, so it's fed by the same
    * useServiceCatalog query as ServiceCatalogSection (react-query dedupes the
    * fetch). The page-content nav groups are only a fallback while the catalog
-   * is loading/unavailable — feeding the search from them alone broke it
+   * is loading/unavailable - feeding the search from them alone broke it
    * whenever the admin-managed page content didn't mirror the live catalog. */
   const { data: catalogData } = useServiceCatalog();
   const searchServices = useMemo<FlatService[]>(() => {
@@ -89,7 +89,7 @@ export function ServicesPage() {
       {/* 1. Overview hero - description, stats, search, service nav groups */}
       <ServicesOverviewSection content={overview} services={searchServices} />
 
-      {/* Mobile: the page is long — once the overview's search scrolls out of
+      {/* Mobile: the page is long - once the overview's search scrolls out of
           view, a lens button floats in top-right; tapping it expands the
           search on demand (collapsed by default so content stays visible). */}
       <StickyServiceSearch services={searchServices} watchId="services-overview" />

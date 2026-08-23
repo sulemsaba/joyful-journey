@@ -33,7 +33,7 @@ import { useQuery } from '@tanstack/react-query';
 import type { ServicesResponse } from '@/exxonim/types/service-catalog';
 import { fetchWithPublicSnapshotFallback } from '@/exxonim/services/staticFallbackService';
 
-// Empty initial state — the catalog is 100% admin-driven (live API → committed
+// Empty initial state - the catalog is 100% admin-driven (live API → committed
 // /snapshot/services/services.json). No hardcoded/fabricated services.
 const EMPTY_RESPONSE: ServicesResponse = {
   success: true,

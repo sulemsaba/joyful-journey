@@ -5,24 +5,24 @@ import { preloadRoute } from '@/exxonim/preloadRegistry'
 import { normalizePathname } from '@/exxonim/routes'
 
 /* ═══════════════════════════════════════════════════════════════
- * Button — Exxonim Design System Primitive
+ * Button - Exxonim Design System Primitive
  *
  * 4-tier sizing with 4 variant styles + disabled / loading states.
  * Replaces all hand-coded button classes across the site.
  *
  * TIERS (static heights, responsive padding):
- *   hero     — h-12 (48px) — Reserved for top-level hero banners only
- *   standard — h-10 (40px) — Default for all page buttons: CTAs, form submits,
+ *   hero     - h-12 (48px) - Reserved for top-level hero banners only
+ *   standard - h-10 (40px) - Default for all page buttons: CTAs, form submits,
  *                            cookie consent, error recovery, inline actions
- *   compact  — h-8  (32px) — Navigation components only (sidebar, mega menu,
+ *   compact  - h-8  (32px) - Navigation components only (sidebar, mega menu,
  *                            bottom bars; invisible touch-target expansion on mobile)
- *   icon     — w-9 h-9 (36px) — Close, share, arrows, toggles
+ *   icon     - w-9 h-9 (36px) - Close, share, arrows, toggles
  *
  * VARIANTS:
- *   primary   — bg-accent text-accent-contrast (the main action)
- *   secondary — border border-border-soft bg-surface/80 text-text (alternative)
- *   outline   — border border-accent text-accent (less prominent)
- *   ghost     — bg-transparent text-text (subtle / contextual)
+ *   primary   - bg-accent text-accent-contrast (the main action)
+ *   secondary - border border-border-soft bg-surface/80 text-text (alternative)
+ *   outline   - border border-accent text-accent (less prominent)
+ *   ghost     - bg-transparent text-text (subtle / contextual)
  *
  * USAGE:
  *   <Button size="standard" variant="primary" href="/contact">Contact Us</Button>
@@ -35,7 +35,7 @@ type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'inverse' |
 
 /** Props that Button consumes internally. */
 interface ButtonOwnProps {
-  /** Visual tier — controls height, padding, and typography. */
+  /** Visual tier - controls height, padding, and typography. */
   size?: ButtonSize
   /** Color / style variant. */
   variant?: ButtonVariant
@@ -43,21 +43,21 @@ interface ButtonOwnProps {
   href?: string
   /** Button content. */
   children: ReactNode
-  /** Click handler — works on both <button> and <a> elements. */
+  /** Click handler - works on both <button> and <a> elements. */
   onClick?: React.MouseEventHandler<HTMLElement>
-  /** Additional classes — merged last so they can override. */
+  /** Additional classes - merged last so they can override. */
   className?: string
   /** Whether the button is disabled. */
   disabled?: boolean
   /** Whether the button is in a loading state (shows spinner, disables interaction). */
   isLoading?: boolean
-  /** HTML type attribute — defaults to "button" for <button>, ignored for <a>. */
+  /** HTML type attribute - defaults to "button" for <button>, ignored for <a>. */
   type?: 'button' | 'submit' | 'reset'
   /** HTML target attribute for <a> links. */
   target?: string
   /** HTML rel attribute for <a> links. */
   rel?: string
-  /** ARIA label — required for icon-only buttons. */
+  /** ARIA label - required for icon-only buttons. */
   'aria-label'?: string
 }
 
@@ -72,7 +72,7 @@ export type ButtonProps = ButtonOwnProps & ButtonRestProps
 
 /* ── Size styles ─────────────────────────────────────────────── */
 /* Minimal button geometry: 8px radius (not pills), weight 700. Icon buttons
- * stay circular — that matches the reference system too. */
+ * stay circular - that matches the reference system too. */
 const sizeStyles: Record<ButtonSize, string> = {
   hero: cn(
     'h-12 px-5 sm:px-6 rounded-lg',
@@ -92,7 +92,7 @@ const sizeStyles: Record<ButtonSize, string> = {
   ),
   icon: cn(
     'w-9 h-9 rounded-full',
-    /* No text sizing — icon only */
+    /* No text sizing - icon only */
   ),
 }
 
@@ -115,9 +115,9 @@ const variantStyles: Record<ButtonVariant, string> = {
     'hover:bg-accent-soft hover:text-text',
   ),
   /* For use on the teal CTA banner (footer-bg). A teal `primary` would vanish
-   * on teal — these read as a solid white pill / a white outline instead. */
+   * on teal - these read as a solid white pill / a white outline instead. */
   inverse: cn(
-    // Fixed brand teal (NOT text-accent — that flips to light teal in dark mode
+    // Fixed brand teal (NOT text-accent - that flips to light teal in dark mode
     // and would be unreadable on the white pill). Always high-contrast on white.
     'bg-white text-[#0f5c63] shadow-sm',
     'hover:bg-white/90 hover:text-[#0b4b51]',
@@ -201,7 +201,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
 
     if (href && !isDisabled) {
       // External / non-routable targets (tel:, mailto:, http(s), #, new tab)
-      // keep a plain <a> — a full navigation is correct there.
+      // keep a plain <a> - a full navigation is correct there.
       const isExternal =
         /^(tel:|mailto:|https?:\/\/|#|javascript:)/.test(href) || target === "_blank"
       if (isExternal) {

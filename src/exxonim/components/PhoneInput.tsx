@@ -420,7 +420,7 @@ export function PhoneInput({
    *
    * BUGFIX (2026-07-13): this used to run in a post-paint useEffect from an
    * initial {top:0,left:0}, so the fixed-position panel first PAINTED at the
-   * viewport's top-left corner (over the logo) before jumping into place — the
+   * viewport's top-left corner (over the logo) before jumping into place - the
    * 150ms entry animation made that flash clearly visible. Now it runs in a
    * useLayoutEffect (coords set synchronously BEFORE paint) and re-positions on
    * scroll/resize since the panel is position:fixed. Left edge is clamped so a

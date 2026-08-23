@@ -1,5 +1,5 @@
 /**
- * Theme hook — resolves the initial theme (stored preference → prefers-color-scheme
+ * Theme hook - resolves the initial theme (stored preference → prefers-color-scheme
  * → light), toggles with a View Transition crossfade, and persists the choice to
  * localStorage.
  */
@@ -102,7 +102,7 @@ export function useTheme() {
       const root = document.documentElement;
 
       // data-theme drives every colour token in CSS. Set it imperatively (not
-      // only via React state) so the change is applied synchronously — that's
+      // only via React state) so the change is applied synchronously - that's
       // what lets the View Transition capture the new colours in its callback.
       const applyTheme = () => {
         root.dataset.theme = next;
@@ -115,21 +115,21 @@ export function useTheme() {
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       // View Transitions API: the browser crossfades a snapshot of the whole
-      // page on the compositor — uniform AND cheap (no per-element transitions).
+      // page on the compositor - uniform AND cheap (no per-element transitions).
       // Falls back to an instant swap where unsupported (Firefox) or reduced-motion.
       if (typeof doc.startViewTransition === "function" && !prefersReducedMotion) {
         // Suppress per-element colour transitions for the duration of the swap
         // (SWAP_CLASS → transition:none in globals.css). Otherwise elements with
         // their own transition-colors/transition-all (blog card borders, links,
         // inputs) would still show the OLD colour when the view transition
-        // snapshots the new state, then finish changing after the crossfade —
+        // snapshots the new state, then finish changing after the crossfade -
         // appearing to switch a beat late / inconsistently.
         root.classList.add(SWAP_CLASS);
         const clearSwap = () => root.classList.remove(SWAP_CLASS);
         const transition = doc.startViewTransition(applyTheme);
         transition.finished.finally(clearSwap);
         // Safety net: if `finished` never settles (some engines/headless), remove
-        // the class anyway so `transition: none` is never left on the page —
+        // the class anyway so `transition: none` is never left on the page -
         // otherwise all hover/colour transitions would be dead after one toggle.
         setTimeout(clearSwap, 500);
       } else {

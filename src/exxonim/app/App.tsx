@@ -98,10 +98,10 @@ function ScrollToTop() {
     const pathChanged = prevPathname.current !== pathname;
     prevPathname.current = pathname;
 
-    // On POP — refresh and browser back/forward — leave the scroll alone so
+    // On POP - refresh and browser back/forward - leave the scroll alone so
     // the browser's native scrollRestoration returns the visitor to exactly
     // where they were. Exception: the very first load of a hash deep-link
-    // (e.g. /contact#inquiry) — the target lives in a lazy chunk, so the
+    // (e.g. /contact#inquiry) - the target lives in a lazy chunk, so the
     // browser's own anchor scroll fires before the element exists.
     if (navigationType === "POP" && !(wasFirst && hash)) return;
 
@@ -183,12 +183,12 @@ export function App({ onReady }: { onReady?: () => void }) {
 
   /* ── Boot loader dismissal ─────────────────────────────
    * The boot loader is dismissed by <PageReady> (rendered INSIDE <Routes>, see
-   * handlePageReady below) — i.e. only once the actual PAGE CONTENT has mounted,
+   * handlePageReady below) - i.e. only once the actual PAGE CONTENT has mounted,
    * not just the nav + footer shell.
    *
    * We deliberately do NOT dismiss on the shell's first commit. The home page is
    * eager, so its content commits together with the shell (fast). But every
-   * OTHER page is lazy — dismissing on the shell commit left those pages showing
+   * OTHER page is lazy - dismissing on the shell commit left those pages showing
    * a blank middle (nav + footer, empty content) while the route chunk was still
    * downloading. Waiting for PageReady keeps the branded loader up until the page
    * is actually there. The 8s safety timeout in index.html still covers a stuck
@@ -347,7 +347,7 @@ export function App({ onReady }: { onReady?: () => void }) {
         )}
         <ScrollToTopButton />
 
-        {/* App-wide toast host — inquiry/contact feedback surfaces here instead
+        {/* App-wide toast host - inquiry/contact feedback surfaces here instead
             of native browser popups. */}
         <Toaster
           position="top-center"

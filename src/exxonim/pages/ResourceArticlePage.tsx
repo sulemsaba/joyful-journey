@@ -766,7 +766,7 @@ export function ResourceArticlePage({ slug }: ResourceArticlePageProps) {
                       <span className="flex-1 h-px bg-border-soft" />
                     </div>
                     {/* Two horizontal list cards (same design as the Trending
-                        rail) — one flush to the left edge, one to the right. */}
+                        rail) - one flush to the left edge, one to the right. */}
                     <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
                       {relatedPosts.map((relatedPost) => (
                         <BlogListCard key={relatedPost.slug} post={relatedPost} />

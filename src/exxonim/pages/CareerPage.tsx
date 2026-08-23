@@ -40,7 +40,7 @@
  * 1. HERO
  *    - No image asset: the hero is a CSS-only decorative brand-teal card
  *      (dot-grid + corner glows + concentric rings). `content.hero.banner_image`
- *      is unused — the render never references it.
+ *      is unused - the render never references it.
  *
  * 2. JOB DATA (ApiCareerJob)
  *    - Fetched from `/api/public/jobs` via jobsService.
@@ -281,7 +281,7 @@ function CareerCTABanner({
    APPLY NOW MODAL
    ══════════════════════════════════════════════════════════════ */
 /* Shared file-upload zone. Declared at module scope (NOT inside ApplyModal) so
-   its identity is stable across renders — otherwise React would remount the
+   its identity is stable across renders - otherwise React would remount the
    file <input> on every keystroke in the modal. */
 interface FileUploadZoneProps {
   label: string;
@@ -648,7 +648,7 @@ export function CareerPage() {
   useResolvedPageSeo(page, routes.career);
 
   const content = page?.content;
-  // Only ever render REAL openings. We never seed fabricated demo jobs — a
+  // Only ever render REAL openings. We never seed fabricated demo jobs - a
   // visitor must never see (or apply to) a role that doesn't exist. While the
   // query is pending we show a loading state; on empty/error, an honest
   // "no positions" state.
@@ -1028,7 +1028,7 @@ export function CareerPage() {
                               role="button"
                               tabIndex={0}
                               aria-expanded={isExpanded}
-                              aria-label={`${job.title} — ${isExpanded ? "collapse" : "expand"} details`}
+                              aria-label={`${job.title} - ${isExpanded ? "collapse" : "expand"} details`}
                               className="flex items-start gap-3.5 px-4 sm:px-7 py-4 sm:py-5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-inset"
                               onClick={toggleRow}
                               onKeyDown={(e) => {

@@ -132,7 +132,7 @@ export async function lookupTrackingCode(
       // BACKEND: Always returns same 404 shape for invalid/expired/non-existent
       // codes to prevent information leakage.
       if (response.status === 404) {
-        // The backend 404 body is `{ error: "..." }` — it has NO `status` field,
+        // The backend 404 body is `{ error: "..." }` - it has NO `status` field,
         // so the page's `result.status === "not_found"` check never fired and a
         // non-existent code rendered as a blank "active" result. Normalise it to
         // the not-found shape the UI expects.

@@ -23,7 +23,7 @@ function dismissBootLoader() {
   // Reset the auto-reload counter - React mounted successfully, so the
   // next stuck page (if any) is allowed to auto-reload again.
   try { sessionStorage.removeItem("__bootReload"); } catch { /* ignore */ }
-  // Start the CSS fade-out immediately — the transition handles smoothness.
+  // Start the CSS fade-out immediately - the transition handles smoothness.
   // The old requestAnimationFrame delay was removed because on slow devices
   // it added visible boot-loader time before any content appeared.
   // Content renders underneath the fading overlay (not after it).
@@ -37,7 +37,7 @@ function dismissBootLoader() {
 /**
  * Keep the browser's NATIVE scroll restoration on, so a refresh (or back /
  * forward) returns the visitor to exactly where they were. The previous
- * "top → jump" bounce was NOT the browser — it was <ScrollToTop> resetting to
+ * "top → jump" bounce was NOT the browser - it was <ScrollToTop> resetting to
  * 0 on every mount and fighting the restore. That component is now
  * navigation-aware (it only scrolls to top on a real forward navigation, i.e.
  * navigationType !== "POP"), so nothing competes with the native restore here.
@@ -60,7 +60,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
 //
 // Production only. A worker registered in dev keeps answering from its own cache
 // across restarts, and because it intercepts fetches before the HTTP cache it
-// survives both a hard refresh and "Disable cache" — the page just goes on
+// survives both a hard refresh and "Disable cache" - the page just goes on
 // serving a build from a previous session. In dev we instead evict any worker
 // and cache an earlier session left behind, so a stale one heals on next load.
 if ('serviceWorker' in navigator) {

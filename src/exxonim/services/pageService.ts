@@ -31,7 +31,7 @@ import { apiRoutes } from "@/exxonim/shared/api/routes";
 import type { ApiPage } from "@/exxonim/types/api";
 
 /**
- * Raw (unmapped) fetcher — lets the fallback-aware hook run BOTH the live API
+ * Raw (unmapped) fetcher - lets the fallback-aware hook run BOTH the live API
  * response and the Layer-3 snapshot (public/fallback/pages-*.json, same raw
  * shape) through one mapping step. Mapping here instead would leave the
  * snapshot in the API's snake_case shape, silently dropping metaTitle /

@@ -5,7 +5,7 @@ import { formatBlogDate, getAuthorInitials } from "@/exxonim/utils/blog";
 import { SmartLink } from "./primitives/SmartLink";
 
 /**
- * BlogListCard — a horizontal "list row" blog card: rounded thumbnail on the
+ * BlogListCard - a horizontal "list row" blog card: rounded thumbnail on the
  * left, bold title + author (avatar + name) + date on the right. BORDERLESS by
  * design (the "World of AI" reference), so it can sit inside a `divide-y` list.
  *

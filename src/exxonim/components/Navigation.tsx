@@ -43,7 +43,7 @@ function getHrefPath(href: string) {
 // Pages that live UNDER the Resources dropdown, so being on them highlights the
 // Resources nav item. The /resources landing page and article slugs are handled
 // separately in isResourcesPath(). NOTE: routes.privacy/cookies/dataRights were
-// referenced here but DO NOT EXIST — normalizePathname(undefined) returned "/",
+// referenced here but DO NOT EXIST - normalizePathname(undefined) returned "/",
 // which poisoned this set so isResourcesPath("/") was true and Resources showed
 // as the active page on the HOME page. routes.terms is not in the Resources menu
 // either, so it's dropped too.
@@ -280,7 +280,7 @@ export function Navigation({
       {/* ── Click-outside backdrop (outside header to avoid
            backdrop-filter creating a new containing block) ──
            Always mounted so it can cross-fade with the panel instead of
-           popping in — the instant dim was a big part of the "abrupt open"
+           popping in - the instant dim was a big part of the "abrupt open"
            feel. pointer-events-none while closed prevents ghost clicks. */}
       <div
         className={cn(
@@ -302,7 +302,7 @@ export function Navigation({
         className={cn(
           // Transition ONLY background-color. Animating backdrop-filter (and even
           // a static backdrop-blur) forces a full-width blur repaint on every
-          // scroll frame — the main cause of scroll jank on the home page. A
+          // scroll frame - the main cause of scroll jank on the home page. A
           // near-opaque solid background reads the same and stays smooth.
           "hidden xl:block fixed top-0 inset-x-0 z-50 h-[68px] [--header-height:68px] border-b transition-[background-color,border-color] duration-300",
           headerOverHero
@@ -311,7 +311,7 @@ export function Navigation({
         )}
       >
         <div className="h-full w-full px-[clamp(12px,2vw,24px)] grid md:grid-cols-[1fr_auto_1fr] items-center justify-between md:justify-center gap-4">
-          {/* Left: Brand logo — nudged in from the left gutter on desktop so it
+          {/* Left: Brand logo - nudged in from the left gutter on desktop so it
               doesn't hug the viewport edge on wide screens. */}
           <SmartLink
             href={routes.home}

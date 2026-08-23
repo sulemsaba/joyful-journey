@@ -271,7 +271,7 @@ const TestimonialCard = memo(function TestimonialCard({
       aria-label={`Testimonial from ${testimonial.name}`}
     >
       {/* role="img" so the aria-label is permitted (a paragraph role can't be
-          named by aria-label) — the five icons are one labelled rating graphic. */}
+          named by aria-label) - the five icons are one labelled rating graphic. */}
       <p className="flex items-center gap-0.5 text-star mb-3" role="img" aria-label="5 out of 5 stars">
         {[...Array(5)].map((_, i) => (
           <Star key={i} className="w-3.5 h-3.5 fill-current" aria-hidden="true" />

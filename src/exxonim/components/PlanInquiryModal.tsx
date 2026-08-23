@@ -17,12 +17,13 @@
 import { createPortal } from "react-dom";
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { X, Star, Check } from "lucide-react";
+import { X, Star } from "lucide-react";
 import { submitPublicConsultation } from "@/exxonim/services/consultationService";
 import type { ApiPublicConsultationSubmissionResponse } from "@/exxonim/types/api";
 import { cn } from "@/exxonim/utils/cn";
 import { PhoneInput } from "./PhoneInput";
 import { SmartLink } from "./primitives/SmartLink";
+import { SuccessCheck } from "./primitives/SuccessCheck";
 import { routes } from "@/exxonim/routes";
 
 function createIdempotencyKey() {
@@ -71,6 +72,9 @@ export function PlanInquiryModal({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submissionResult, setSubmissionResult] =
     useState<ApiPublicConsultationSubmissionResponse | null>(null);
+  const [isSending, setIsSending] = useState(false);
+
+  const MIN_LOADING_MS = 1200;
 
   /* Reset form when modal opens */
   useEffect(() => {
@@ -104,6 +108,14 @@ export function PlanInquiryModal({
     return () => window.removeEventListener("keydown", handler);
   }, [open, onClose]);
 
+  /* Auto-close after success so the user proceeds without clicking "Done".
+     The inline confirmation is the proof; no toast needed. */
+  useEffect(() => {
+    if (!submissionResult) return;
+    const timer = setTimeout(() => onClose(), 3000);
+    return () => clearTimeout(timer);
+  }, [submissionResult, onClose]);
+
   /* ── Submission ── */
   const submissionMutation = useMutation({ mutationFn: submitPublicConsultation });
   const isSubmitting = submissionMutation.isPending;
@@ -112,12 +124,14 @@ export function PlanInquiryModal({
     fullName.trim().length > 1 &&
     email.trim().length > 3 &&
     phoneValid &&
-    !isSubmitting;
+    !isSending;
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!canSubmit) return;
     setSubmitError(null);
+    setIsSending(true);
+    const startedAt = Date.now();
     try {
       const result = await submissionMutation.mutateAsync({
         full_name: fullName.trim(),
@@ -129,14 +143,17 @@ export function PlanInquiryModal({
         idempotency_key: createIdempotencyKey(),
         source_channel: `pricing_page_${planSlug ?? "unknown"}`,
       });
+      const elapsed = Date.now() - startedAt;
+      if (elapsed < MIN_LOADING_MS) {
+        await new Promise((r) => setTimeout(r, MIN_LOADING_MS - elapsed));
+      }
       setSubmissionResult(result);
     } catch {
       setSubmitError("We couldn't send your request. Please try again.");
+    } finally {
+      setIsSending(false);
     }
   };
-
-  /* ── Input styles ──
-     text-base (16px) on phones prevents iOS Safari auto-zoom on focus. */
   const inputCls =
     "w-full px-3.5 py-3 sm:px-4 sm:py-3 rounded-xl border border-border-soft bg-page-strong/40 text-text placeholder:text-text-soft focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent/40 transition-colors text-base sm:text-sm min-h-[44px]";
 
@@ -193,12 +210,10 @@ export function PlanInquiryModal({
         <div className="px-4 pb-6 pt-3 sm:px-6 sm:pb-8 sm:pt-4 lg:px-8 lg:pb-10 overflow-y-auto overscroll-contain">
           {submissionResult ? (
             /* ─── Success state ─── */
-            <div className="text-center py-6">
-              <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-accent-soft text-accent mb-4">
-                <Check className="w-7 h-7" strokeWidth={2.5} />
-              </span>
+            <div className="text-center py-6 animate-success-rise">
+              <SuccessCheck className="w-14 h-14 mb-4" />
               <h3 className="text-lg font-bold text-text mb-2">
-                Your request has been received.
+                Your request has been sent.
               </h3>
               {/* Show a tracking code only when the backend returns one - it
                   currently doesn't, and reading `.length` here used to crash. */}
@@ -332,7 +347,7 @@ export function PlanInquiryModal({
                     : "bg-border-soft text-text-soft cursor-not-allowed",
                 )}
               >
-                {isSubmitting ? "Sending..." : "Submit request"}
+                {isSending ? "Sending..." : "Submit request"}
               </button>
 
               {/* ── Privacy note ── */}
@@ -340,6 +355,7 @@ export function PlanInquiryModal({
                 By submitting this form you agree to Exxonim&apos;s{" "}
                 <SmartLink href={routes.privacy} className="text-accent hover:underline">privacy policy</SmartLink>.
               </p>
+              <p className="text-xs text-text-soft text-center mt-2">We reply within 1 business day.</p>
             </form>
           )}
         </div>

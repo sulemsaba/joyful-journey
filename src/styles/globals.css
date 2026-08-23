@@ -127,7 +127,7 @@ section[aria-label="Service guidance overview"] h2 {
   /* Keep shadcn/ui compatibility tokens */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  /* Public Sans — the Minimal design-system typeface. The previous value
+  /* Public Sans - the Minimal design-system typeface. The previous value
    * pointed at --font-geist-sans, which was never defined anywhere, so the
    * whole site silently rendered in the browser fallback font. */
   --font-sans: 'Public Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
@@ -174,7 +174,7 @@ section[aria-label="Service guidance overview"] h2 {
    */
   /* Minimal-style neutral system: white surfaces over grey-100/200 sections,
    * grey-800/600/500 text, grey-500-alpha borders. The Exxonim teal stays as
-   * the brand accent — only the neutrals around it changed. */
+   * the brand accent - only the neutrals around it changed. */
   --color-page: #FFFFFF;
   --color-page-strong: #F4F6F8;
   --color-surface: #FFFFFF;
@@ -211,7 +211,7 @@ section[aria-label="Service guidance overview"] h2 {
   --color-cta-primary: #0f5c63;
   --color-cta-secondary: #212B36;
 
-  /* Minimal elevation ladder (grey-500-based soft shadows). Was all zeroed —
+  /* Minimal elevation ladder (grey-500-based soft shadows). Was all zeroed -
    * the single biggest reason the old design read flat. */
   --shadow-panel: 0 8px 16px 0 rgba(145, 158, 171, 0.16);
   --shadow-panel-strong: 0 16px 32px -4px rgba(145, 158, 171, 0.16);
@@ -250,7 +250,7 @@ section[aria-label="Service guidance overview"] h2 {
   /* ── Type scale extension ────────────────────────────
    * text-2xs (11px) is the one sanctioned micro size (badges, counts,
    * overlines). Rem-based so it scales with the browser's font-size /
-   * magnification setting — the hardcoded px sizes it replaces did not. */
+   * magnification setting - the hardcoded px sizes it replaces did not. */
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;
 }
@@ -294,7 +294,7 @@ section[aria-label="Service guidance overview"] h2 {
   backface-visibility: hidden;
 }
 /* Pause the logo marquee while the pointer is over it; resumes on leave. Pure
- * CSS on the stationary wrapper — no JS, no re-render. (The old resume stutter
+ * CSS on the stationary wrapper - no JS, no re-render. (The old resume stutter
  * was main-thread contention from an off-screen animation loop, now fixed.) */
 .provider-marquee-wrap:hover .provider-marquee-track {
   animation-play-state: paused;
@@ -452,7 +452,7 @@ html.js.reveal-ready [data-reveal]:not(.revealed) {
 }
 /* The enter animation lives on .revealed so it plays when the class is added.
  * Elements are revealed ~1.5 viewports ahead of view (observer rootMargin +
- * scroll fail-safe in useRevealOnScroll), so this fade completes off-screen —
+ * scroll fail-safe in useRevealOnScroll), so this fade completes off-screen -
  * you never see a mid-fade (or opacity:0 black) element on a fast scroll. */
 html.js.reveal-ready [data-reveal].revealed {
   opacity: 1;
@@ -503,7 +503,7 @@ html.reveal-instant [data-reveal] {
   --sidebar-border: #e5e5e5;
   --sidebar-ring: #a1a1a1;
 
-  /* ── Exxonim light-mode tokens — Minimal neutral system ── */
+  /* ── Exxonim light-mode tokens - Minimal neutral system ── */
   --color-page: #FFFFFF;
   --color-page-strong: #F4F6F8;
   --color-surface: #FFFFFF;
@@ -602,11 +602,11 @@ html[data-theme="dark"] {
    * softer text (~87% lightness), and visible borders. This follows
    * Material Design 3 and Apple HIG dark mode best practices.
    */
-  /* Minimal dark system — mirrors light mode's flat approach: one uniform page
+  /* Minimal dark system - mirrors light mode's flat approach: one uniform page
    * colour with cards on the SAME fill, separated by borders (not a lighter
-   * tier). Base is #212B36 — the comfortable "not too dark" dark surface (L≈17%),
+   * tier). Base is #212B36 - the comfortable "not too dark" dark surface (L≈17%),
    * NOT the near-black #161C24 (L≈11%) that read as too dark. Soft/strong sections
-   * step a whisper DARKER (recessed), so cards read as lifted on them — the mirror
+   * step a whisper DARKER (recessed), so cards read as lifted on them - the mirror
    * of light mode's near-white greys under white cards. Brand light-teal accent kept. */
   --color-page: #212B36;
   --color-page-strong: #1A232D;
@@ -643,11 +643,11 @@ html[data-theme="dark"] {
   --color-error: #FF5630;
   --color-error-soft: rgba(255, 86, 48, 0.16);
   --color-star: #FAAF00;
-  --color-footer-bg: #0E4A50;
+  --color-footer-bg: #0a2f36;
   --color-footer-text: rgba(247, 251, 251, 0.85);
-  --color-footer-text-muted: rgba(247, 251, 251, 0.78);
+  --color-footer-text-muted: rgba(247, 251, 251, 0.62);
   --color-footer-heading: rgba(247, 251, 251, 0.96);
-  --color-footer-border: rgba(247, 251, 251, 0.14);
+  --color-footer-border: rgba(247, 251, 251, 0.20);
   --color-cta-primary: #7fbcc1;
   --color-cta-secondary: #7fbcc1;
 
@@ -669,7 +669,7 @@ html[data-theme="dark"] {
  *     (hundreds of simultaneous transitions), so the fade lagged even on pages
  *     with no aurora (e.g. About).
  *   The View Transition is BOTH uniform (one whole-page image) AND cheap (a
- *   single GPU crossfade — zero per-element transitions, zero var interpolation),
+ *   single GPU crossfade - zero per-element transitions, zero var interpolation),
  *   so it stays smooth on every page and even while the hero aurora is running.
  *
  * Browsers without the API (e.g. Firefox) fall back to an instant swap in JS.
@@ -691,7 +691,7 @@ html[data-theme="dark"] {
  * the new theme INSTANTLY. Elements with their own transition-colors /
  * transition-all (blog card borders, links, inputs, …) would otherwise still be
  * showing the old colour when the browser snapshots the "after" state, then
- * finish transitioning after the crossfade — so they'd visibly change a beat
+ * finish transitioning after the crossfade - so they'd visibly change a beat
  * late and look inconsistent with the rest of the page. The crossfade is the
  * only animation we want here. */
 html.theme-swapping *,
@@ -901,17 +901,17 @@ html.theme-transition .hero-aurora-canvas {
 .stagger-5 { animation-delay: 0.4s; }
 .stagger-6 { animation-delay: 0.48s; }
 
-/* ── Stack section: "unboring scroll" — scroll-scrubbed parallax ──────
+/* ── Stack section: "unboring scroll" - scroll-scrubbed parallax ──────
  * Pure-CSS scroll-driven animation (0 KB JS). The media surface drifts
  * vertically against its static text half as the row travels through the
  * viewport, giving the stack a lively, non-static scroll.
  *
- * This is the site's ONE signature scroll flourish — everything else keeps
+ * This is the site's ONE signature scroll flourish - everything else keeps
  * the single shared [data-reveal] fade+rise behaviour for consistency.
  *
  * Progressive enhancement, on purpose:
  *   • Only runs where animation-timeline is supported (Chromium today;
- *     Safari/Firefox fall back to a static surface — the [data-reveal]
+ *     Safari/Firefox fall back to a static surface - the [data-reveal]
  *     entrance still plays, so nothing looks broken).
  *   • Fully disabled under prefers-reduced-motion.
  * Applied to an INNER wrapper so its transform never fights the
@@ -1043,7 +1043,7 @@ html[data-theme="dark"] ::selection {
 }
 
 /* ═══════════════════════════════════════════════════════════════
- * Service Card — EXACT replica of services card.html reference
+ * Service Card - EXACT replica of services card.html reference
  * Desktop: 380px navy cards with hover-to-expand (white arc sweep)
  * Mobile: permanently expanded, white bg, no hover
  * ═══════════════════════════════════════════════════════════════ */
@@ -1082,7 +1082,7 @@ html[data-theme="dark"] ::selection {
 
 /* Button color overrides for the expanded card (white bg).
    The Button primitive uses theme colors (light teal in dark mode),
-   but the expanded card has a white arc bg — deep teal #0f5c63 is correct. */
+   but the expanded card has a white arc bg - deep teal #0f5c63 is correct. */
 .service-card-btn-primary {
   background-color: #0f5c63 !important;
   color: #f7fbfb !important;
@@ -1100,8 +1100,8 @@ html[data-theme="dark"] ::selection {
 }
 
 /* Touch devices wider than the mobile breakpoint (e.g. tablets in landscape /
-   iPad ≥769px) have no hover, so the hover-revealed panel — which holds the
-   "Get Started" / "Details" CTAs — would never appear and the buttons would be
+   iPad ≥769px) have no hover, so the hover-revealed panel - which holds the
+   "Get Started" / "Details" CTAs - would never appear and the buttons would be
    unreachable. Reveal it permanently there so the CTAs are always tappable. */
 @media (hover: none) and (min-width: 769px) {
   .service-card-exact .service-card-bg-fade { opacity: 1 !important; }
@@ -1206,7 +1206,7 @@ html[data-theme="dark"] ::selection {
 }
 
 /* Dark theme: invert the light OSM tiles so the map doesn't glow. The filter
- * only touches tile images — pin, popup, and controls keep brand colors. */
+ * only touches tile images - pin, popup, and controls keep brand colors. */
 html[data-theme="dark"] .business-map .leaflet-tile {
   filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.7);
 }
@@ -1222,7 +1222,7 @@ html[data-theme="dark"] .business-map .leaflet-control-attribution {
 
 /* ── Mobile menu open choreography (MobileNavigationPanel) ──
  * The panel wrapper glides down while the menu items follow with a light
- * stagger. Opacity + transform only (compositor-friendly — no layout work,
+ * stagger. Opacity + transform only (compositor-friendly - no layout work,
  * which is why the old grid-rows height animation stays retired). Delays
  * apply only while open; on close everything fades together, fast. */
 .mobile-menu-panel .mobile-menu-stagger > * {
@@ -1287,5 +1287,31 @@ html[data-theme="dark"] .business-map .leaflet-control-attribution {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
 .business-map .exx-landmark-label::before {
-  display: none; /* no tooltip arrow — reads as a place label, not a hint */
+  display: none; /* no tooltip arrow - reads as a place label, not a hint */
 }
+
+/* ── Success check draw animation ──────────────────── */
+@keyframes draw-check {
+  from { stroke-dasharray: 16; stroke-dashoffset: 16; }
+  to   { stroke-dasharray: 16; stroke-dashoffset: 0; }
+}
+.animate-draw-check {
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  animation: draw-check 0.5s ease-out 0.12s forwards;
+}
+
+/* ── Success card smooth entrance ────────────────────
+   Defined as plain CSS (not a Tailwind plugin utility) because the
+   tailwindcss-animate plugin is NOT registered in this Tailwind v4
+   project, so `animate-in`/`fade-in`/`slide-in-from-bottom` generate
+   no CSS and the cards pop in instantly. This keyframe always renders. */
+@keyframes success-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-success-rise {
+  animation: success-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+

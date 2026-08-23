@@ -10,9 +10,9 @@ function toUtcDateValue(date: string) {
 }
 
 /**
- * Flattens everything searchable about a post — title, excerpt, category label,
+ * Flattens everything searchable about a post - title, excerpt, category label,
  * and the FULL article body (introduction, highlights, every section heading and
- * paragraph, plus any raw HTML with its tags stripped) — into one lowercased
+ * paragraph, plus any raw HTML with its tags stripped) - into one lowercased
  * string, so search matches terms that appear only inside the article content,
  * not just the title or excerpt.
  */
@@ -66,10 +66,10 @@ function stripHtml(value = "") {
 }
 
 /* Declarations the editor bakes into pasted markup from its own (dark) chrome.
- * Left in place they override the article's theme tokens — near-white body text
+ * Left in place they override the article's theme tokens - near-white body text
  * on the light page, and the admin's UI font instead of ours. The article's own
  * CSS owns colour and typography, so these are always dropped. */
-/* A declaration value runs to the next ";" — but the attribute arrives HTML-escaped,
+/* A declaration value runs to the next ";" - but the attribute arrives HTML-escaped,
  * and entities such as &quot; in a font stack carry their own ";". Consume entities
  * whole so the value isn't cut mid-token, stranding the rest as a broken style. */
 const STYLE_VALUE = String.raw`(?:[^;&]|&(?:[a-z][a-z0-9]*|#[0-9]+);|&)*`;
@@ -96,7 +96,7 @@ export function sanitizeBlogHtml(value = "") {
 }
 
 /** True when a stored field carries markup rather than plain prose.
- * The rich-text editor emits HTML, but older seeded posts stored bare text —
+ * The rich-text editor emits HTML, but older seeded posts stored bare text -
  * this keeps both rendering correctly through one path. */
 export function looksLikeHtml(value = "") {
   return /<[a-z][^>]*>/i.test(value);

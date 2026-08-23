@@ -14,7 +14,7 @@ import { cn } from '@/exxonim/utils/cn';
  * Google Maps" remains for directions/navigation.
  *
  * Leaflet (~40KB gz) loads lazily, and only once the map scrolls near the
- * viewport — a display:none instance (responsive duplicate) never boots, so
+ * viewport - a display:none instance (responsive duplicate) never boots, so
  * rendering one copy for desktop and one for mobile costs a single init.
  */
 
@@ -24,17 +24,17 @@ import { cn } from '@/exxonim/utils/cn';
  * were ~3km off. */
 const OFFICE_LAT = -6.7030171;
 const OFFICE_LNG = 39.2096286;
-/* The official share link — opens the real business listing directly
+/* The official share link - opens the real business listing directly
  * (reviews, directions), not a plus-code search. */
 const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/oXEVfNzx1EKDtEzj6';
 
 const POPUP_HTML =
   '<strong>Exxonim Consult</strong><br/>' +
-  'Mbezi Beach B, Africana — Bagamoyo Road,<br/>' +
+  'Mbezi Beach B, Africana - Bagamoyo Road,<br/>' +
   'Block H, House 9, Dar es Salaam';
 
 /* Nearby wayfinding landmarks (coords from OpenStreetMap). Bus stops are how
- * directions are given locally — "shuka Africana" — so they anchor the office
+ * directions are given locally - "shuka Africana" - so they anchor the office
  * in a place visitors already know. */
 const LANDMARKS = [
   { name: 'Africana Bus Stop', lat: -6.702636, lng: 39.207706 },

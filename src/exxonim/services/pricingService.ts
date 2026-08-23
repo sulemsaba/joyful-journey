@@ -36,7 +36,7 @@ import type { SegmentPackage } from '@/exxonim/types';
 /**
  * Segment × tier packages served from the admin-managed `service_packages`
  * table (only published + active). The backend already returns the public
- * shape (SegmentPackage) so no mapping is needed — we just normalise nulls.
+ * shape (SegmentPackage) so no mapping is needed - we just normalise nulls.
  * Grouped by segment on the client via `segment_slug`.
  */
 export async function getServicePackages(): Promise<SegmentPackage[]> {

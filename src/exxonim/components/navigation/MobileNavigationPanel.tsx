@@ -69,7 +69,7 @@ function MobileAccordion({
   return (
     <div className="rounded-xl overflow-hidden bg-accent-soft/15 ring-1 ring-accent-soft/20">
       {/* Header row: the toggle expands the sub-links; "View all" jumps
-          straight to the landing page — reachable WITHOUT expanding and
+          straight to the landing page - reachable WITHOUT expanding and
           scrolling through every sub-link first. */}
       <div className={cn("flex items-center", isGroupActive && "bg-accent-soft/25")}>
         <button
@@ -107,7 +107,7 @@ function MobileAccordion({
         </SmartLink>
       </div>
 
-      {/* display:none when collapsed — the sub-links must leave the tab order,
+      {/* display:none when collapsed - the sub-links must leave the tab order,
           otherwise the menu focus trap captures 10 invisible links and keyboard
           focus "disappears" while tabbing. (The old grid-rows-[0fr] + opacity
           classes never animated anyway: the transition only covered transform.) */}
@@ -185,7 +185,7 @@ export function MobileNavigationPanel({
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   /* `inert` (not visibility:hidden) keeps the closed panel out of the tab
-   * order, pointer events, and the a11y tree while leaving it PAINTED —
+   * order, pointer events, and the a11y tree while leaving it PAINTED -
    * combined with will-change below, the browser keeps the rasterized layer
    * warm. A visibility-hidden panel is never painted, so the FIRST open had
    * to style + lay out + paint the whole menu in the same frame the
@@ -200,7 +200,7 @@ export function MobileNavigationPanel({
       ref={wrapperRef}
       aria-hidden={!isOpen}
       className={cn(
-        /* Open/close choreography — every animated property is compositor-
+        /* Open/close choreography - every animated property is compositor-
          * only (opacity + transform), so this doesn't reintroduce the INP
          * cost of the retired grid-rows-[0fr→1fr] layout animation:
          *   1. the panel glides down 16px while fading in (400ms, soft ease)
@@ -236,7 +236,7 @@ export function MobileNavigationPanel({
               "scrollbar-thin"
             )}
           >
-            {/* Primary CTAs first — on small phones the scroll area is short
+            {/* Primary CTAs first - on small phones the scroll area is short
                 (≈400px on iPhone SE), so the conversion actions must be visible
                 the moment the menu opens, not 2-3 scrolls down. */}
             <Button

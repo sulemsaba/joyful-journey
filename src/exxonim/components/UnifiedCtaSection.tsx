@@ -13,7 +13,7 @@ import { Container } from './primitives/Container';
  * / `inverseOutline` variants so they read against the teal.
  *
  * Only the content (eyebrow, heading, description, action area) changes per
- * page via props — the shell is identical everywhere.
+ * page via props - the shell is identical everywhere.
  */
 
 export interface UnifiedCtaSectionProps {
@@ -46,7 +46,7 @@ export function UnifiedCtaSection({
           className="relative overflow-hidden rounded-[1.75rem] md:rounded-[2rem] bg-footer-bg px-6 py-9 sm:px-10 sm:py-11 md:px-14 md:py-12 flex flex-col gap-7 text-left md:flex-row md:items-center md:justify-between md:gap-12"
           data-reveal
         >
-          {/* Soft brand glow, top-right — subtle depth without clutter */}
+          {/* Soft brand glow, top-right - subtle depth without clutter */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-1/2 right-0 h-[200%] w-2/3 opacity-[0.16]"

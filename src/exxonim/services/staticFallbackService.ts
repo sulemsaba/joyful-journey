@@ -69,7 +69,7 @@ async function loadPublicSnapshot<T>(
 }
 
 /**
- * Fetch with public snapshot fallback — the new base for all public content.
+ * Fetch with public snapshot fallback - the new base for all public content.
  *
  * Tries the live API first. If the API fails, falls back to the
  * snapshot at /snapshot/{domain}/{key}.json. If both fail, throws.

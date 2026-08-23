@@ -59,7 +59,7 @@ if (typeof window !== "undefined") {
     }
 
     persistQueryClient({
-      queryClient,
+      queryClient: queryClient as any,
       persister,
       maxAge: 1000 * 60 * 60 * 24, // 24 hours
     });
@@ -95,7 +95,7 @@ if (typeof window !== "undefined") {
           }
         }
       } catch {
-        // Snapshot not available (first visit, CORS, etc.) — ignore
+        // Snapshot not available (first visit, CORS, etc.) - ignore
       }
     })();
   } catch {

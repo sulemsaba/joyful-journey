@@ -159,7 +159,7 @@ export function HeroAurora() {
     resize();
     window.addEventListener("resize", resize);
 
-    const FRAME_INTERVAL = 42; // ~24fps — imperceptible for a slow drift, lighter main-thread load
+    const FRAME_INTERVAL = 42; // ~24fps - imperceptible for a slow drift, lighter main-thread load
 
     function animate(ts: number) {
       if (!isVisibleRef.current || document.hidden) {
@@ -236,7 +236,7 @@ export function HeroAurora() {
     mql.addEventListener("change", handler);
     window.addEventListener("resize", refreshCache);
     // Manual theme toggle flips data-theme on <html> without a resize or a
-    // system-scheme change — observe it so the aurora re-reads accent + isDark
+    // system-scheme change - observe it so the aurora re-reads accent + isDark
     // immediately (otherwise it keeps drawing with stale colours until a resize).
     const themeObserver = new MutationObserver(refreshCache);
     themeObserver.observe(document.documentElement, {

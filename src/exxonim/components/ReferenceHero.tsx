@@ -15,7 +15,7 @@ interface ReferenceHeroProps {
  * Vertical track + bouncing chevron anchored to the hero's bottom-left.
  * Owns its scroll listener (rAF-throttled) so the fade-on-scroll logic only
  * runs when the indicator is actually rendered. Desktop-only: on phones the
- * hero is min-height 70svh, so "hero bottom" lands mid-screen — the indicator
+ * hero is min-height 70svh, so "hero bottom" lands mid-screen - the indicator
  * pointed at nothing. Also hidden on short viewports (landscape) where it
  * would collide with the review bar. */
 function HeroScrollIndicator() {
@@ -118,15 +118,15 @@ export function ReferenceHero({ content }: ReferenceHeroProps) {
          * Left-anchored layout: content sits at the true left edge of the
          * viewport (with responsive horizontal padding), NOT centered in a
          * centered container. This is the "world-class" hero pattern used by
-         * Stripe, Linear, Vercel — content hugs the left, aurora breathes on
+         * Stripe, Linear, Vercel - content hugs the left, aurora breathes on
          * the right. The container is still max-w-[1240px] mx-auto so on
          * ultra-wide screens the content doesn't drift too far right, but
          * within that container the content is left-aligned (no mx-auto on
          * the content block itself). */}
         <div className="mx-auto max-w-[1240px] w-full px-6 sm:px-8 lg:px-12">
           <div className="relative" data-reveal>
-            {/* Vertical rhythm compresses below sm so the full stack — eyebrow,
-                h1, description, CTA — fits above the fold on a 320×568 iPhone SE
+            {/* Vertical rhythm compresses below sm so the full stack - eyebrow,
+                h1, description, CTA - fits above the fold on a 320×568 iPhone SE
                 (the hero previously ran 659px tall and cut the CTA off). */}
             <div className="relative z-10 max-w-[640px] sm:max-w-[680px] md:max-w-[760px] lg:max-w-[820px] xl:max-w-[880px] pt-2 sm:pt-6 md:pt-10 xl:pt-14">
               <p
@@ -135,7 +135,7 @@ export function ReferenceHero({ content }: ReferenceHeroProps) {
                 {content?.eyebrow}
               </p>
               {/* text-wrap comes from globals.css (.hero-section h1): pretty on
-                  mobile, balance on md+ — no inline override. */}
+                  mobile, balance on md+ - no inline override. */}
               <h1
                 className="m-0 text-[clamp(1.75rem,5.2vw,4.75rem)] font-semibold leading-[1.08] tracking-tight text-text"
               >
@@ -161,11 +161,11 @@ export function ReferenceHero({ content }: ReferenceHeroProps) {
                 </Button>
                 {hasSecondaryCta ? (
                   <SmartLink
-                    href={content.secondary_cta.href}
+                    href={hasSecondaryCta.href}
                     className="inline-flex items-center gap-1.5 min-h-12 px-3 py-2 relative before:absolute before:-top-2 before:-bottom-2 before:left-0 before:right-0 text-sm font-medium text-text-muted hover:text-accent transition-colors group"
                   >
                     <span className="border-b border-current/40 group-hover:border-current pb-0.5 transition-colors">
-                      {content.secondary_cta.label}
+                      {hasSecondaryCta.label}
                     </span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </SmartLink>

@@ -293,7 +293,7 @@ export function MegaMenuColumns({ columns, layout, featureBox, hoverFeatureMap, 
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const [featureOpacity, setFeatureOpacity] = useState(1);
   const [activeFeature, setActiveFeature] = useState<FeatureBox | undefined>(featureBox);
-  const fadeRef = useRef<ReturnType<typeof setTimeout>>();
+  const fadeRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   /* Resolve the current feature box content based on hover */
   const currentFeature = activeFeature || featureBox;

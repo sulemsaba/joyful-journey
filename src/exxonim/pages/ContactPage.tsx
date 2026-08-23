@@ -34,12 +34,13 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Home } from "lucide-react";
+import { Home, X } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { cn } from "@/exxonim/utils/cn";
 import { Breadcrumb } from "@/exxonim/components/Breadcrumb";
 import { BusinessMap } from "@/exxonim/components/BusinessMap";
 import { Button } from "@/exxonim/components/primitives/Button";
+import { SuccessCheck } from "@/exxonim/components/primitives/SuccessCheck";
 import { SelectMenu } from "@/exxonim/components/primitives/SelectMenu";
 import { PhoneInput } from "@/exxonim/components/PhoneInput";
 import { usePage } from "@/exxonim/hooks/usePage";
@@ -74,7 +75,7 @@ const SERVICE_OPTIONS = [
   { label: "Tax returns", value: "tax_returns" },
   { label: "Compliance support", value: "compliance" },
   // The backend stores this as free text, so visitors whose need doesn't fit
-  // a bucket aren't forced into a wrong one — they explain in the message.
+  // a bucket aren't forced into a wrong one - they explain in the message.
   { label: "Other / something else", value: "other" },
 ] as const;
 
@@ -268,13 +269,15 @@ export function ContactPage() {
     useState<ApiPublicConsultationSubmissionResponse | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
+  const MIN_LOADING_MS = 1200;
+
   const submissionMutation = useMutation({
     mutationFn: submitPublicConsultation,
   });
 
   /* ── Land on the form when arriving with intent ──
    * A plan/service CTA (?plan= / ?service=) means the visitor already chose
-   * something and came here to fill the form — don't strand them at the top
+   * something and came here to fill the form - don't strand them at the top
    * of the page. (Plain hash CTAs like /contact#inquiry are handled by the
    * router-level hash scrolling in App.tsx.) */
   useEffect(() => {
@@ -287,6 +290,7 @@ export function ContactPage() {
   }, []);
 
   const isSubmitting = submissionMutation.isPending;
+  const [isSending, setIsSending] = useState(false);
 
   const canSubmit =
     formValues.firstName.trim().length > 0 &&
@@ -294,7 +298,7 @@ export function ContactPage() {
     formValues.email.trim().length > 3 &&
     phoneValid &&
     formValues.message.trim().length > 12 &&
-    !isSubmitting;
+    !isSending;
 
   const handleFieldChange = (
     field: "firstName" | "lastName" | "email" | "phone" | "company" | "serviceTypeCode" | "message",
@@ -360,6 +364,8 @@ export function ContactPage() {
       return;
     }
     setSubmitError(null);
+    setIsSending(true);
+    const startedAt = Date.now();
     try {
       const result = await submissionMutation.mutateAsync({
         full_name: `${formValues.firstName.trim()} ${formValues.lastName.trim()}`.trim(),
@@ -371,14 +377,19 @@ export function ContactPage() {
         idempotency_key: formValues.idempotencyKey,
         source_channel: planInfo || serviceInfo ? "public_consultation_form" : "public_contact_form",
       });
+      const elapsed = Date.now() - startedAt;
+      if (elapsed < MIN_LOADING_MS) {
+        await new Promise((r) => setTimeout(r, MIN_LOADING_MS - elapsed));
+      }
       setSubmissionResult(result);
       setFormValues(createInitialFormState());
-      toast.success("Request received — we'll get back to you within 1 business day.");
     } catch {
       setSubmitError(
         "We couldn't send your request. Please try again or use one of the direct contact paths."
       );
       toast.error("We couldn't send your request. Please try again or use a direct contact path.");
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -568,7 +579,7 @@ export function ContactPage() {
                   </a>
                 )}
 
-                {/* Map — desktop only: sits beside the form (the left column
+                {/* Map - desktop only: sits beside the form (the left column
                     is much shorter than the form card, so this space was
                     empty), which keeps the office location visible without
                     scrolling. On mobile the map renders full-width below. */}
@@ -586,47 +597,58 @@ export function ContactPage() {
                 className="bg-surface border border-border-soft rounded-2xl px-3 py-4 sm:px-6 sm:p-6 lg:px-8 lg:py-10 min-w-0"
                 id="contact-form"
               >
-                {/* Anchor for /contact#inquiry CTAs — sits at the card's top
+                {/* Anchor for /contact#inquiry CTAs - sits at the card's top
                     edge so hash navigation lands on the form, not page top. */}
                 <span id="inquiry" aria-hidden="true" className="block h-0" />
-                {submissionResult ? (
-                  /* Success state */
-                  <div className="text-center py-8">
-                    <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-accent-soft text-accent mb-4">
-                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                      </svg>
-                    </span>
-                    <h3 className="text-lg font-bold text-text mb-2">Your request has been received.</h3>
-                    {/* Only show a tracking code when the backend actually returns one.
-                        Today the submit endpoint responds without a tracking_id, so
-                        reading `.length` here used to crash the success screen. */}
-                    {submissionResult.tracking_id ? (
-                      <>
-                        <p className="text-text-muted text-sm mb-1">
-                          Your tracking code is:
+                {/* Persistent, accessible success region - only visible after a
+                    successful submit. It stays in the DOM (sr-only when empty) so
+                    screen readers announce it without a focus jump (WCAG 4.1.3).
+                    The form below is NEVER hidden: the user can read the
+                    confirmation and send another message at any time. */}
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={submissionResult ? "mb-5 rounded-xl border border-accent/25 bg-accent-soft px-4 py-4 flex items-start gap-3 animate-success-rise" : "sr-only"}
+                >
+                  {submissionResult && (
+                    <>
+                      <SuccessCheck className="h-9 w-9 shrink-0 mt-0.5" />
+                      <div className="min-w-0 flex-1">
+                        <p className="m-0 text-sm font-bold text-text">Your message has been sent.</p>
+                        <p className="m-0 mt-1 text-sm text-text-muted">
+                          Thanks - our team will get back to you within 1 business day.
+                          {submissionResult.tracking_id ? (
+                            <>
+                              {' '}Your tracking code is{' '}
+                              <code className="px-2 py-0.5 rounded bg-surface text-accent font-mono text-sm tracking-[0.2em]">
+                                {submissionResult.tracking_id.length === 6
+                                  ? `${submissionResult.tracking_id.slice(0, 2)} ${submissionResult.tracking_id.slice(2, 4)} ${submissionResult.tracking_id.slice(4)}`
+                                  : submissionResult.tracking_id}
+                              </code>
+                              . Use it on our{' '}
+                              <SmartLink href={routes.trackConsultation} className="text-accent hover:underline font-medium">
+                                tracking page
+                              </SmartLink>.
+                            </>
+                          ) : null}
                         </p>
-                        <code className="px-3 py-1.5 rounded-lg bg-accent-soft text-accent font-mono text-lg tracking-[0.2em]">
-                          {submissionResult.tracking_id.length === 6
-                            ? `${submissionResult.tracking_id.slice(0, 2)} ${submissionResult.tracking_id.slice(2, 4)} ${submissionResult.tracking_id.slice(4)}`
-                            : submissionResult.tracking_id}
-                        </code>
-                        <p className="text-text-muted text-sm mt-3">
-                          Use this code to check your status at any time on our{" "}
-                          <SmartLink href={routes.trackConsultation} className="text-accent hover:underline font-medium">
-                            tracking page
-                          </SmartLink>. No login required.
-                        </p>
-                      </>
-                    ) : (
-                      <p className="text-text-muted text-sm mt-1">
-                        Thanks — our team will get back to you within 1 business day
-                        using the details you provided.
-                      </p>
-                    )}
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} noValidate className="space-y-4 lg:space-y-5">
+                        <SmartLink href={routes.faq} className="mt-2 inline-block text-sm font-medium text-accent hover:underline">
+                          Browse common questions
+                        </SmartLink>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setSubmissionResult(null)}
+                        aria-label="Dismiss confirmation"
+                        className="shrink-0 rounded-full p-1 text-text-soft hover:text-text hover:bg-page-strong/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </>
+                  )}
+                </div>
+
+                <form onSubmit={handleSubmit} noValidate className="space-y-4 lg:space-y-5">
                     <h2 className="text-lg sm:text-xl font-bold text-text mb-0.5">Send us a message</h2>
                     <p className="text-text-muted text-sm mb-2">Fill out the form below and we&apos;ll get back to you.</p>
 
@@ -654,7 +676,7 @@ export function ContactPage() {
                       </div>
                     )}
 
-                    {/* First name + Last name — stack on phones, side-by-side from sm up */}
+                    {/* First name + Last name - stack on phones, side-by-side from sm up */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:gap-4">
                       <div>
                         <label htmlFor="contact-first-name" className="block text-xs sm:text-sm font-semibold text-text mb-1.5">
@@ -743,7 +765,7 @@ export function ContactPage() {
                     />
                     {fieldErrors.phone && <p className="text-error text-xs mt-1">{fieldErrors.phone}</p>}
 
-                    {/* Service type — custom dropdown (the native <select>
+                    {/* Service type - custom dropdown (the native <select>
                         popup is unstyled browser chrome and looked broken). */}
                     <div>
                       <label htmlFor="contact-service-type" className="block text-xs sm:text-sm font-semibold text-text mb-1.5">
@@ -789,10 +811,10 @@ export function ContactPage() {
                       variant="primary"
                       type="submit"
                       className="rounded-xl w-full"
-                      disabled={isSubmitting}
-                      isLoading={isSubmitting}
+                      disabled={isSending}
+                      isLoading={isSending}
                     >
-                      {isSubmitting ? "Sending..." : "Submit request"}
+                      {isSending ? "Sending..." : "Submit request"}
                     </Button>
 
                     {/* Disclaimer */}
@@ -800,15 +822,15 @@ export function ContactPage() {
                       By submitting this form you agree to Exxonim&rsquo;s{" "}
                       <SmartLink href={routes.privacy} className="text-accent hover:underline">privacy policy</SmartLink>.
                     </p>
-                  </form>
-                )}
+                    <p className="mt-2 text-xs text-text-soft text-center">We reply within 1 business day · no spam. Ever.</p>
+                    </form>
               </div>
 
             </div>
           </div>
 
-          {/* Map — mobile/tablet: full width below the form. (Desktop shows
-              the map inside the left column instead — see above.) */}
+          {/* Map - mobile/tablet: full width below the form. (Desktop shows
+              the map inside the left column instead - see above.) */}
           <BusinessMap
             className="w-full lg:hidden h-[240px] sm:h-[300px] md:h-[360px]"
             lat={contactMap?.lat}

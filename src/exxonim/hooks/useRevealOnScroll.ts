@@ -37,7 +37,7 @@ export function useRevealOnScroll(pathname?: string) {
     const revealNearby = () => {
       scrollTicking = false;
       // Reveal ~2.5 viewports ahead so the 0.5s fade-in fully completes before
-      // the element actually enters view — no near-zero opacity is ever visible,
+      // the element actually enters view - no near-zero opacity is ever visible,
       // even on a hard fling (critical on the dark theme, where opacity:0 = black).
       const limit = window.innerHeight * 2.5;
       document.querySelectorAll("[data-reveal]:not(.revealed)").forEach((el) => {

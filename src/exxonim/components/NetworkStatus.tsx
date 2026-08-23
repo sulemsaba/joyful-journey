@@ -1,5 +1,5 @@
 /**
- * NetworkStatus — monitors browser connectivity and ongoing API errors.
+ * NetworkStatus - monitors browser connectivity and ongoing API errors.
  *
  * Shows a dismissible banner when:
  *   1. The browser reports offline (navigator.onLine === false)
@@ -25,13 +25,13 @@ export function NetworkStatus() {
 
   // Track if the initial hydration has settled (we've had at least one
   // successful or failed fetch attempt). Until then, queries returning
-  // placeholderData is expected — not an error.
+  // placeholderData is expected - not an error.
   const [settled, setSettled] = useState(false);
   const settledOnce = useRef(false);
 
   useEffect(() => {
     if (settledOnce.current) return;
-    // After a brief delay, consider the app settled — queries have either
+    // After a brief delay, consider the app settled - queries have either
     // resolved from cache/API or failed.
     const timer = setTimeout(() => {
       settledOnce.current = true;

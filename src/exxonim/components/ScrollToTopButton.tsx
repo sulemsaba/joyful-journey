@@ -49,7 +49,7 @@ export function ScrollToTopButton({ hidden = false }: ScrollToTopButtonProps) {
         "fixed right-5 z-[30] inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-soft bg-surface-soft text-text-muted shadow-sm",
         // 12px above the WhatsApp button (which ends at 1.5rem + 44px).
         "bottom-[calc(5rem+env(safe-area-inset-bottom,0px))]",
-        // Subtle lift on hover — the scale effect is reserved for the WhatsApp
+        // Subtle lift on hover - the scale effect is reserved for the WhatsApp
         // button so the two stacked controls read as distinct actions.
         "transition-[transform,background-color,color] duration-200 hover:bg-accent-soft hover:text-accent hover:-translate-y-0.5"
       )}

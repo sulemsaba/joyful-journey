@@ -17,7 +17,7 @@ import type {
 } from "@/exxonim/types/api";
 
 /**
- * Raw (unmapped) fetchers — used by the fallback-aware hooks so that BOTH the
+ * Raw (unmapped) fetchers - used by the fallback-aware hooks so that BOTH the
  * live API response AND the Layer-3 snapshot (public/fallback/blog-*.json, which
  * stores the same raw public API shape) flow through ONE mapping step. Without
  * this, the API path was mapped but the snapshot path was not, so a populated

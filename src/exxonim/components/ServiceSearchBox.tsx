@@ -68,7 +68,7 @@ export function ServiceSearchBox({ services, compact = false, inputRef, onNaviga
   const [searchQuery, setSearchQuery] = useState('');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const searchContainerRef = useRef<HTMLDivElement>(null);
-  // Unique per instance — the overview search and the sticky lens search can
+  // Unique per instance - the overview search and the sticky lens search can
   // both be mounted, and duplicate DOM ids are invalid.
   const dropdownId = useId();
 
@@ -107,13 +107,13 @@ export function ServiceSearchBox({ services, compact = false, inputRef, onNaviga
     return () => document.removeEventListener('mousedown', handleDocumentMouseDown);
   }, []);
 
-  const handleResultClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>, serviceName: string) => {
+  const handleResultClick = useCallback((e: React.MouseEvent<HTMLElement>, serviceName: string) => {
     e.preventDefault();
     const anchorId = serviceAnchorId(serviceName);
     let card = document.getElementById(anchorId);
 
     if (!card) {
-      // Card titles are admin-managed and can drift from the search list —
+      // Card titles are admin-managed and can drift from the search list -
       // fall back to a normalized match over the rendered cards.
       const cards = Array.from(
         document.querySelectorAll<HTMLElement>('[data-service-title]')

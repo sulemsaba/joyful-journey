@@ -8,7 +8,7 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 /* ── Animation is handled by the existing [data-reveal] CSS system ──
  * (globals.css: html.js [data-reveal]:not(.revealed) → reveal-up transition)
- * No JS animation library needed — GPU-composited CSS transitions. */
+ * No JS animation library needed - GPU-composited CSS transitions. */
 
 /* ── Smart video: pre-loads early, plays on visibility ── *
  *                                                       *
@@ -153,7 +153,7 @@ export function StackSection({ items }: StackSectionProps) {
       aria-label="Service guidance overview"
       className="px-6 py-16 md:py-24 bg-page"
     >
-      {/* Rows are rows within ONE section, not sections themselves — keep the
+      {/* Rows are rows within ONE section, not sections themselves - keep the
           vertical rhythm tight so three ideas read as one service story. */}
       <div className="mx-auto max-w-[1280px] space-y-12 md:space-y-16">
         {visibleItems.map((item, index) => {
@@ -258,7 +258,7 @@ function ImageSlideshow({ images, priority = false }: { images: { src: string; a
           {/* Bottom scrim so dots stay legible over any photo */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/45 to-transparent" />
 
-          {/* Prev / next — appear on hover (desktop) */}
+          {/* Prev / next - appear on hover (desktop) */}
           <button
             type="button"
             aria-label="Previous photo"
@@ -276,7 +276,7 @@ function ImageSlideshow({ images, priority = false }: { images: { src: string; a
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
 
-          {/* Dots — each visual dot sits inside a 32px button so the touch
+          {/* Dots - each visual dot sits inside a 32px button so the touch
               target is tappable on mobile (the bare 6px dots were ~10%
               thumb-accurate) without the dots growing visually. */}
           <div className="absolute inset-x-0 bottom-1 flex items-center justify-center gap-0.5">
@@ -350,7 +350,7 @@ function StackItemRow({ item, index, isReversed }: StackItemRowProps) {
           </div>
         )}
 
-        {/* Heading — mobile copy on small screens, desktop copy on md+.
+        {/* Heading - mobile copy on small screens, desktop copy on md+.
             Uses the shared section-heading scale (clamp) so it matches every
             other section heading on the site (Insights, Packages, CTA). */}
         <h2 className="text-[clamp(1.5rem,4vw,2.5rem)] font-bold tracking-tight text-text">
@@ -358,20 +358,20 @@ function StackItemRow({ item, index, isReversed }: StackItemRowProps) {
           <span className="hidden md:inline">{item.title}</span>
         </h2>
 
-        {/* Subtitle — desktop only, bold accent color for attention */}
+        {/* Subtitle - desktop only, bold accent color for attention */}
         {item.subtitle && (
           <p className="hidden md:block text-lg leading-relaxed text-accent font-bold">
             {item.subtitle}
           </p>
         )}
 
-        {/* Description — mobile copy on small screens, desktop copy on md+ */}
+        {/* Description - mobile copy on small screens, desktop copy on md+ */}
         <p className="text-base leading-relaxed text-text-muted sm:text-lg">
           <span className="md:hidden">{mobileDescription}</span>
           <span className="hidden md:inline">{item.description}</span>
         </p>
 
-        {/* CTA — mobile label on small screens, desktop label on md+ */}
+        {/* CTA - mobile label on small screens, desktop label on md+ */}
         <div className="flex items-center gap-3 pt-2">
           <Button
             size="standard"
@@ -403,7 +403,7 @@ function StackItemRow({ item, index, isReversed }: StackItemRowProps) {
         {hasImage ? (
           /* ── Photo fills the ENTIRE card at 4:3 (no inner margin, no letterbox).
                 Provide 4:3 source images (e.g. 1600×1200) and object-cover shows
-                them whole — zero cropping. Slideshow when several, static for one. ── */
+                them whole - zero cropping. Slideshow when several, static for one. ── */
           <div className="w-full overflow-hidden rounded-2xl ring-1 ring-border-soft bg-page aspect-[4/3]">
             <ImageSlideshow images={photos} priority={index === 0} />
           </div>

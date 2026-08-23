@@ -8,7 +8,7 @@ import { cn } from '@/exxonim/utils/cn';
 
 interface StickyServiceSearchProps {
   services: FlatService[];
-  /** id of the section holding the in-page search — the lens appears once it
+  /** id of the section holding the in-page search - the lens appears once it
    * scrolls above the viewport. */
   watchId: string;
 }
@@ -18,7 +18,7 @@ interface StickyServiceSearchProps {
  *
  * A small lens button floats in from the top-right (below the header) once the
  * overview section's own search has scrolled out of view. Tapping it expands a
- * search panel under the header — auto-focused, dismissed by the X, an outside
+ * search panel under the header - auto-focused, dismissed by the X, an outside
  * tap, Escape, or picking a result. Collapsed by default so it never obscures
  * the catalog content the visitor is reading.
  *
@@ -31,7 +31,7 @@ export function StickyServiceSearch({ services, watchId }: StickyServiceSearchPr
   const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  /* flushSync so the panel is VISIBLE before we focus — and the focus stays
+  /* flushSync so the panel is VISIBLE before we focus - and the focus stays
    * inside the tap's user gesture, which is what makes iOS open the keyboard.
    * (A hidden input can't be focused, and a deferred focus won't raise the
    * keyboard on iOS.) */

@@ -6,7 +6,7 @@
  * intent survive the trip to /contact:
  *
  *   1. `contactLinkWithService()` guarantees a contact CTA carries
- *      `?service=<slug>` — even if the catalog's stored `cta_link` was edited
+ *      `?service=<slug>` - even if the catalog's stored `cta_link` was edited
  *      down to a bare "/contact".
  *   2. `resolveServiceContext()` reads that slug back on the contact page and
  *      returns a human label ("Company Registration") + the coarse support-area

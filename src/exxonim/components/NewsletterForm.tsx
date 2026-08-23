@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
-import { Mail, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Mail, ArrowRight } from 'lucide-react';
 import { Button } from './primitives/Button';
 import { subscribeToNewsletter } from '@/exxonim/services/newsletterService';
+import { SuccessCheck } from './primitives/SuccessCheck';
 
 /**
  * NewsletterForm - Email subscription form for use inside UnifiedCtaSection.
@@ -12,14 +13,16 @@ import { subscribeToNewsletter } from '@/exxonim/services/newsletterService';
  * DESKTOP: Wider inline - input + button in a centered row.
  *
  * UX PATTERN:
- *   Idle → Submitting... (button disabled + spinner) → Subscribed! (inline)
+ *   Idle → Subscribing... (button disabled + spinner) → Sent! (inline, animated)
  *   Error → Inline error message, user can retry
  */
 export function NewsletterForm({ source }: { source?: string } = {}) {
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [alreadySubscribed, setAlreadySubscribed] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const MIN_LOADING_MS = 1200;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,9 +30,15 @@ export function NewsletterForm({ source }: { source?: string } = {}) {
 
     setIsSubmitting(true);
     setSubmitError('');
+    const startedAt = Date.now();
 
     try {
-      await subscribeToNewsletter(email.trim(), source);
+      const res = await subscribeToNewsletter(email.trim(), source);
+      const elapsed = Date.now() - startedAt;
+      if (elapsed < MIN_LOADING_MS) {
+        await new Promise((r) => setTimeout(r, MIN_LOADING_MS - elapsed));
+      }
+      setAlreadySubscribed(res?.status === 'already_subscribed');
       setSubmitted(true);
     } catch (err) {
       const data = (err as { response?: { data?: { error?: string; detail?: string } } })?.response?.data;
@@ -42,21 +51,34 @@ export function NewsletterForm({ source }: { source?: string } = {}) {
   const handleReset = () => {
     setEmail('');
     setSubmitted(false);
+    setAlreadySubscribed(false);
     setSubmitError('');
   };
 
+  // Auto-return to the input after a short while so the CTA is ready for the
+  // next signup - no click required to proceed.
+  useEffect(() => {
+    if (!submitted) return;
+    const timer = setTimeout(handleReset, 5000);
+    return () => clearTimeout(timer);
+  }, [submitted]);
+
   if (submitted) {
     return (
-      <div
-        role="status"
-        className="w-full sm:w-auto md:min-w-[22rem] rounded-2xl bg-surface ring-1 ring-border-soft px-6 py-5"
-      >
+    <div
+      role="status"
+      className="w-full sm:w-auto md:min-w-[22rem] rounded-2xl bg-surface ring-1 ring-border-soft px-6 py-5 animate-success-rise"
+    >
         <div className="flex items-center gap-2 text-accent">
-          <CheckCircle2 className="h-6 w-6 shrink-0" aria-hidden="true" />
-          <p className="m-0 text-base font-bold text-text">You&apos;re subscribed!</p>
+          <SuccessCheck className="h-7 w-7 shrink-0" />
+          <p className="m-0 text-base font-bold text-text">
+            {alreadySubscribed ? "You're already on the list." : "You're subscribed!"}
+          </p>
         </div>
         <p className="m-0 mt-1.5 text-sm leading-relaxed text-text-muted">
-          Practical guides and deadline reminders will land in your inbox.
+          {alreadySubscribed
+            ? 'This email is already receiving our guides and deadline reminders.'
+            : 'Practical guides and deadline reminders will land in your inbox.'}
         </p>
         <button
           type="button"
@@ -110,13 +132,14 @@ export function NewsletterForm({ source }: { source?: string } = {}) {
         </Button>
       </div>
 
-      {/* Inline error - directly below the input it belongs to, and linked to
-          it via aria-describedby so screen readers announce them together. */}
       {submitError && (
         <p id="newsletter-email-error" role="alert" className="mt-1.5 text-xs text-footer-heading">
           {submitError}
         </p>
       )}
+      <p className="mt-2 text-xs text-text-soft">
+        No spam. Unsubscribe anytime.
+      </p>
     </form>
   );
 }

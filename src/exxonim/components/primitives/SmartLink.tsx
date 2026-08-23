@@ -70,7 +70,7 @@ export interface SmartLinkProps {
   /** ARIA label */
   "aria-label"?: string;
   /** ARIA current */
-  "aria-current"?: string;
+  "aria-current"?: boolean | "false" | "true" | "page" | "step" | "location" | "date" | "time";
   /** HTML target attribute (for external links) */
   target?: string;
   /** HTML rel attribute */
@@ -81,6 +81,8 @@ export interface SmartLinkProps {
   preloadOnFocus?: boolean;
   /** Whether to also preload on touchStart (default: true) */
   preloadOnTouch?: boolean;
+  /** Hover handler for preloading - forwarded through to the underlying element */
+  onMouseEnter?: MouseEventHandler<HTMLElement>;
 }
 
 export const SmartLink = forwardRef<HTMLAnchorElement, SmartLinkProps>(
@@ -120,7 +122,7 @@ export const SmartLink = forwardRef<HTMLAnchorElement, SmartLinkProps>(
       }
     };
 
-    const handleFocus: MouseEventHandler<HTMLElement> = (e) => {
+    const handleFocus: React.FocusEventHandler<HTMLAnchorElement> = (e) => {
       if (preloadOnFocus) handlePreload();
     };
 
