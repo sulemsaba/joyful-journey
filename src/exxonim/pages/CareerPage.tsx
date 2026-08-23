@@ -111,6 +111,10 @@ import { fetchWithPublicSnapshotFallback } from "@/exxonim/services/staticFallba
 import type { ApiCareerJob, CareerPageContent } from "@/exxonim/types";
 import { StructuredData } from "@/exxonim/components/StructuredData";
 import { Button } from "@/exxonim/components/primitives/Button";
+import { SocialShareButtons } from "@/exxonim/components/career/SocialShareButtons";
+import { CareerCTABanner } from "@/exxonim/components/career/CareerCTABanner";
+import { FileUploadZone } from "@/exxonim/components/career/FileUploadZone";
+import { ApplyModal } from "@/exxonim/components/career/ApplyModal";
 
 /* ── Constants ── */
 const PAGE_SIZE_OPTIONS = [10, 25, 50] as const;
@@ -142,497 +146,6 @@ function formatJobDate(date: string) {
 
 /* ══════════════════════════════════════════════════════════════
    SOCIAL SHARE BUTTONS (Hero - dark bg)
-   ══════════════════════════════════════════════════════════════ */
-function SocialShareButtons() {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyLink = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      /* fallback */
-    }
-  }, []);
-
-  return (
-    <div className="flex gap-2">
-      <Button
-        size="icon"
-        variant="ghost"
-        aria-label="Share on X"
-        className="border border-white/25 text-white/70 hover:bg-white/20 hover:text-white"
-        onClick={() => {
-          const url = encodeURIComponent(window.location.href);
-          const text = encodeURIComponent(document.title);
-          window.open(
-            `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
-            "_blank",
-            "noopener,noreferrer"
-          );
-        }}
-      >
-        <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-        </svg>
-      </Button>
-      <Button
-        size="icon"
-        variant="ghost"
-        aria-label="Share on LinkedIn"
-        className="border border-white/25 text-white/70 hover:bg-white/20 hover:text-white"
-        onClick={() => {
-          const url = encodeURIComponent(window.location.href);
-          window.open(
-            `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
-            "_blank",
-            "noopener,noreferrer"
-          );
-        }}
-      >
-        <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-        </svg>
-      </Button>
-      <Button
-        size="icon"
-        variant="ghost"
-        aria-label="Share on WhatsApp"
-        className="border border-white/25 text-white/70 hover:bg-white/20 hover:text-white"
-        onClick={() => {
-          const url = encodeURIComponent(window.location.href);
-          const text = encodeURIComponent(document.title);
-          window.open(`https://wa.me/?text=${text}%20${url}`, "_blank", "noopener,noreferrer");
-        }}
-      >
-        <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12.01 2.014a9.96 9.96 0 0 0-8.52 15.11L2 22l4.985-1.465a9.961 9.961 0 1 0 5.025-18.52Zm0 18.067a8.093 8.093 0 0 1-4.14-1.134l-.297-.176-3.082.906.924-2.977-.193-.306A8.098 8.098 0 1 1 12.01 20.08Zm4.437-6.042c-.244-.122-1.439-.711-1.662-.793-.223-.081-.385-.122-.547.122-.162.244-.628.793-.77.955-.142.162-.284.183-.528.061-1.18-.56-2.072-1.1-2.884-2.522-.083-.146-.01-.223.111-.345.11-.11.244-.284.366-.427.122-.142.162-.244.244-.407.081-.162.041-.305-.02-.427-.061-.122-.547-1.32-.75-1.808-.198-.475-.399-.411-.547-.419-.142-.008-.305-.008-.468-.008-.162 0-.427.061-.65.305-.223.244-.852.833-.852 2.032s.873 2.358.995 2.522c.122.162 1.714 2.628 4.153 3.67.58.24 1.033.383 1.385.49.582.185 1.112.158 1.531.096.47-.07 1.439-.588 1.642-1.157.203-.569.203-1.056.142-1.157-.061-.101-.223-.162-.468-.284Z" />
-        </svg>
-      </Button>
-      <Button
-        size="icon"
-        variant="ghost"
-        onClick={handleCopyLink}
-        aria-label="Copy link"
-        className="border border-white/25 text-white/70 hover:bg-white/20 hover:text-white"
-      >
-        {copied ? (
-          <svg className="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 6L9 17l-5-5" /></svg>
-        ) : (
-          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" />
-            <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" />
-          </svg>
-        )}
-      </Button>
-    </div>
-  );
-}
-
-/* ══════════════════════════════════════════════════════════════
-   CTA BANNER
-   ══════════════════════════════════════════════════════════════ */
-function CareerCTABanner({
-  primary,
-  secondary,
-}: {
-  primary: { label: string; href: string };
-  secondary: { label: string; href: string };
-}) {
-  return (
-    <div className="mx-auto max-w-[1200px] px-4 sm:px-6 pb-12">
-      <div className="relative rounded-2xl overflow-hidden flex items-center px-6 sm:px-8 py-6 sm:py-8">
-        <div className="absolute inset-0 bg-gradient-to-r from-accent/[0.10] via-accent/[0.05] to-transparent" />
-        <div className="absolute inset-0 bg-surface-elevated" style={{ zIndex: -1 }} />
-        <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 w-full">
-          <div className="flex-1 min-w-0">
-            <h2 className="text-base sm:text-lg font-bold text-text mb-1">
-              Don&rsquo;t see the right role?
-            </h2>
-            <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
-              We keep an open pipeline for talented people who share our standards.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2.5 shrink-0">
-            <Button
-              size="standard"
-              variant="primary"
-              href={primary.href}
-            >
-              {primary.label}
-              <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
-            </Button>
-            <Button
-              size="standard"
-              variant="outline"
-              href={secondary.href}
-            >
-              {secondary.label}
-            </Button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ══════════════════════════════════════════════════════════════
-   APPLY NOW MODAL
-   ══════════════════════════════════════════════════════════════ */
-/* Shared file-upload zone. Declared at module scope (NOT inside ApplyModal) so
-   its identity is stable across renders - otherwise React would remount the
-   file <input> on every keystroke in the modal. */
-interface FileUploadZoneProps {
-  label: string;
-  required?: boolean;
-  file: File | null;
-  error: string;
-  inputRef: React.RefObject<HTMLInputElement | null>;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  onClear: () => void;
-}
-
-function FileUploadZone({ label, required, file, error, inputRef, onChange, onClear }: FileUploadZoneProps) {
-  return (
-    <div>
-      <label className="block text-sm font-medium text-text mb-1.5">
-        {label} {required && <span className="text-accent">*</span>}
-      </label>
-      <div
-        onClick={() => inputRef.current?.click()}
-        className={`relative rounded-xl border-2 border-dashed p-4 text-center cursor-pointer
-                   transition-colors duration-200 hover:border-accent/40 hover:bg-accent/[0.02]
-                   ${file ? "border-accent/30 bg-accent/[0.03]" : "border-border-soft"}`}
-      >
-        <input
-          ref={inputRef}
-          type="file"
-          accept={ACCEPTED_FILE_TYPES}
-          onChange={onChange}
-          className="hidden"
-        />
-        {file ? (
-          <div className="flex items-center justify-center gap-2">
-            <svg className="w-5 h-5 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
-            <span className="text-sm font-medium text-text truncate max-w-[140px] sm:max-w-xs">{file.name}</span>
-            <button
-              type="button"
-              onClick={(e) => { e.stopPropagation(); onClear(); if (inputRef.current) inputRef.current.value = ""; }}
-              className="ml-1 w-6 h-6 rounded-full flex items-center justify-center hover:bg-accent-soft text-text-muted hover:text-accent transition-colors shrink-0"
-            >
-              <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M6 18L18 6M6 6l12 12" /></svg>
-            </button>
-          </div>
-        ) : (
-          <>
-            <svg className="w-7 h-7 text-text-muted mx-auto mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-            </svg>
-            <p className="text-sm text-text-muted">
-              <span className="text-accent font-medium">Click to upload</span>
-            </p>
-            <p className="text-xs text-text-soft mt-0.5">PDF or image - max 5MB</p>
-          </>
-        )}
-      </div>
-      {error && <p className="text-xs text-accent-hover mt-1">{error}</p>}
-    </div>
-  );
-}
-
-interface ApplyModalProps {
-  job: ApiCareerJob;
-  onClose: () => void;
-}
-
-function ApplyModal({ job, onClose }: ApplyModalProps) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [coverNote, setCoverNote] = useState("");
-  const [cvFile, setCvFile] = useState<File | null>(null);
-  const [academicsFile, setAcademicsFile] = useState<File | null>(null);
-  const [coverNoteFile, setCoverNoteFile] = useState<File | null>(null);
-  const [cvError, setCvError] = useState("");
-  const [academicsError, setAcademicsError] = useState("");
-  const [coverNoteError, setCoverNoteError] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
-  const [submitError, setSubmitError] = useState("");
-  const cvInputRef = useRef<HTMLInputElement>(null);
-  const academicsInputRef = useRef<HTMLInputElement>(null);
-  const coverNoteInputRef = useRef<HTMLInputElement>(null);
-  const modalRef = useRef<HTMLDivElement>(null);
-
-  /* Lock body scroll when modal is open */
-  useEffect(() => {
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = prev; };
-  }, []);
-
-  /* Dialog behaviour: focus the modal on open, close on Escape, trap Tab focus
-     inside, and restore focus to the trigger element on close. */
-  useEffect(() => {
-    const prevActive = document.activeElement as HTMLElement | null;
-    const node = modalRef.current;
-    node?.focus();
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") { e.preventDefault(); onClose(); return; }
-      if (e.key !== "Tab" || !node) return;
-      const focusables = node.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      );
-      if (focusables.length === 0) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      prevActive?.focus?.();
-    };
-  }, [onClose]);
-
-  const validateFile = useCallback((f: File): string | null => {
-    if (f.size > MAX_FILE_SIZE) return "File must be under 5MB.";
-    const ext = f.name.split(".").pop()?.toLowerCase();
-    if (!ext || !ACCEPTED_EXTS.includes(ext))
-      return "Only PDF or image (JPG, PNG, WEBP) files are accepted.";
-    return null;
-  }, []);
-
-  const handleCvChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    setCvError("");
-    const f = e.target.files?.[0];
-    if (!f) { setCvFile(null); return; }
-    const err = validateFile(f);
-    if (err) { setCvError(err); setCvFile(null); return; }
-    setCvFile(f);
-  }, [validateFile]);
-
-  const handleAcademicsChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    setAcademicsError("");
-    const f = e.target.files?.[0];
-    if (!f) { setAcademicsFile(null); return; }
-    const err = validateFile(f);
-    if (err) { setAcademicsError(err); setAcademicsFile(null); return; }
-    setAcademicsFile(f);
-  }, [validateFile]);
-
-  const handleCoverNoteFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    setCoverNoteError("");
-    const f = e.target.files?.[0];
-    if (!f) { setCoverNoteFile(null); return; }
-    const err = validateFile(f);
-    if (err) { setCoverNoteError(err); setCoverNoteFile(null); return; }
-    setCoverNoteFile(f);
-  }, [validateFile]);
-
-  const handleSubmit = useCallback(async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !email.trim() || !cvFile) return;
-    setIsSubmitting(true);
-    setSubmitError("");
-
-    try {
-      const formData = new FormData();
-      formData.append("name", name.trim());
-      formData.append("email", email.trim());
-      formData.append("phone", phone.trim());
-      formData.append("cover_note", coverNote.trim());
-      formData.append("resume", cvFile);
-      if (academicsFile) formData.append("academics", academicsFile);
-      if (coverNoteFile) formData.append("cover_letter", coverNoteFile);
-
-      await applyToJob(String(job.id), formData);
-      setIsSuccess(true);
-    } catch (err) {
-      const data = (err as { response?: { data?: { error?: string; detail?: string } } })?.response?.data;
-      setSubmitError(data?.error || data?.detail || "Something went wrong. Please try again or contact us directly.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  }, [name, email, phone, coverNote, cvFile, academicsFile, coverNoteFile, job.id]);
-
-  return (
-    <div className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center pb-safe">
-      {/* Backdrop - click does NOT close modal */}
-      <div className="absolute inset-0 bg-overlay backdrop-blur-sm" />
-
-      {/* Modal */}
-      <div
-        ref={modalRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="apply-modal-title"
-        tabIndex={-1}
-        className="relative w-full sm:max-w-xl bg-surface-elevated rounded-t-2xl sm:rounded-2xl
-                    border border-border-soft max-h-[92vh] sm:max-h-[88vh] overflow-y-auto
-                    animate-in slide-in-from-bottom-4 duration-300 pb-env focus:outline-none"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Header - close ONLY with X */}
-        <div className="sticky top-0 z-10 bg-surface-elevated border-b border-border-soft px-5 sm:px-7 py-4 flex items-center justify-between rounded-t-2xl">
-          <div className="min-w-0 pr-4">
-            <h2 id="apply-modal-title" className="text-base sm:text-lg font-bold text-text">Apply for this role</h2>
-            <p className="text-sm text-text-muted mt-0.5 truncate">{job.title}</p>
-          </div>
-          <Button
-            size="icon"
-            variant="ghost"
-            onClick={onClose}
-            aria-label="Close application form"
-          >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"><path d="M6 18L18 6M6 6l12 12" /></svg>
-          </Button>
-        </div>
-
-        {isSuccess ? (
-          /* Success State */
-          <div className="px-5 sm:px-7 py-12 text-center">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent-soft border border-accent/20 mb-5">
-              <svg className="w-8 h-8 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
-            </div>
-            <h3 className="text-xl font-bold text-text mb-2">Application submitted</h3>
-            <p className="text-sm text-text-muted max-w-sm mx-auto leading-relaxed">
-              Thank you for applying for {job.title}. The Exxonim team will review your application and follow up.
-            </p>
-            <Button
-              size="standard"
-              variant="primary"
-              onClick={onClose}
-              className="mt-6"
-            >
-              Done
-            </Button>
-          </div>
-        ) : (
-          /* Form */
-          <form onSubmit={handleSubmit} className="px-5 sm:px-7 py-5 space-y-5">
-            {/* Name + Email side by side on desktop */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-text mb-1.5">
-                  Full name <span className="text-accent">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Your full name"
-                  className="w-full px-4 py-2.5 rounded-xl border border-border-soft bg-surface text-sm
-                             text-text placeholder:text-text-soft focus:outline-none
-                              focus:ring-2 focus:ring-accent/20 focus:border-accent/40 transition-colors"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-text mb-1.5">
-                  Email address <span className="text-accent">*</span>
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  className="w-full px-4 py-2.5 rounded-xl border border-border-soft bg-surface text-sm
-                             text-text placeholder:text-text-soft focus:outline-none
-                              focus:ring-2 focus:ring-accent/20 focus:border-accent/40 transition-colors"
-                  />
-                </div>
-              </div>
-
-              {/* Phone */}
-              <div>
-                <label className="block text-sm font-medium text-text mb-1.5">
-                  Phone number
-                </label>
-                <input
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+255 7XX XXX XXX"
-                  className="w-full px-4 py-2.5 rounded-xl border border-border-soft bg-surface text-sm
-                             text-text placeholder:text-text-soft focus:outline-none
-                             focus:ring-2 focus:ring-accent/20 focus:border-accent/40 transition-colors"
-              />
-            </div>
-
-            {/* CV Upload */}
-            <FileUploadZone
-              label="CV / Resume"
-              required
-              file={cvFile}
-              error={cvError}
-              inputRef={cvInputRef}
-              onChange={handleCvChange}
-              onClear={() => setCvFile(null)}
-            />
-
-            {/* Academic Certificates Upload */}
-            <FileUploadZone
-              label="Academic certificates"
-              file={academicsFile}
-              error={academicsError}
-              inputRef={academicsInputRef}
-              onChange={handleAcademicsChange}
-              onClear={() => setAcademicsFile(null)}
-            />
-
-            {/* Cover Note - textarea OR file upload */}
-            <div>
-              <label className="block text-sm font-medium text-text mb-1.5">
-                Cover note <span className="text-text-soft font-normal">(optional)</span>
-              </label>
-              <textarea
-                value={coverNote}
-                onChange={(e) => setCoverNote(e.target.value)}
-                placeholder="Tell us briefly why you are interested in this role and what makes you a good fit..."
-                rows={3}
-                className="w-full px-4 py-2.5 rounded-xl border border-border-soft bg-surface text-sm
-                           text-text placeholder:text-text-soft focus:outline-none
-                            focus:ring-2 focus:ring-accent/20 focus:border-accent/40 transition-colors resize-y"
-              />
-              <p className="text-xs text-text-soft mt-1.5 mb-2">Or upload a cover letter file:</p>
-              <FileUploadZone
-                label=""
-                file={coverNoteFile}
-                error={coverNoteError}
-                inputRef={coverNoteInputRef}
-                onChange={handleCoverNoteFileChange}
-                onClear={() => { setCoverNoteFile(null); setCoverNoteError(""); }}
-              />
-            </div>
-
-            {/* Error */}
-            {submitError && (
-              <p role="alert" className="text-sm text-accent-hover text-center">{submitError}</p>
-            )}
-
-            {/* Submit */}
-            <Button
-              size="standard"
-              variant="primary"
-              type="submit"
-              isLoading={isSubmitting}
-              disabled={!name.trim() || !email.trim() || !cvFile || isSubmitting}
-              className="rounded-xl w-full"
-            >
-              {isSubmitting ? "Uploading..." : "Submit Application"}
-            </Button>
-          </form>
-        )}
-      </div>
-    </div>
-  );
-}
-
-/* ══════════════════════════════════════════════════════════════
    MAIN COMPONENT
    ══════════════════════════════════════════════════════════════ */
 export function CareerPage() {
@@ -664,6 +177,7 @@ export function CareerPage() {
   const [pageSize, setPageSize] = useState<number>(10);
   const [showDeptDropdown, setShowDeptDropdown] = useState(false);
   const [applyJob, setApplyJob] = useState<ApiCareerJob | null>(null);
+  const [shareStatus, setShareStatus] = useState<Record<string, 'idle' | 'success' | 'error'>>({});
 
   /* ── Department tabs from job data ── */
   const departmentTabs = useMemo<Array<{ key: string; label: string; deptName?: string }>>(() => {
@@ -772,7 +286,7 @@ export function CareerPage() {
   if (!content) return null;
 
   return (
-    <div className="min-h-screen overflow-x-hidden" onClick={() => setShowDeptDropdown(false)}>
+    <div className="min-h-screen overflow-x-hidden" data-reveal onClick={() => setShowDeptDropdown(false)}>
             <StructuredData heroTitle={content.hero.title} heroDescription={content.hero.description} breadcrumbs={[{ name: 'Careers', path: routes.career }]} pageType="CollectionPage" />
             {/* ── Breadcrumb ── */}
             <div className="max-w-[1240px] px-4 sm:px-6 lg:px-8 mx-auto pt-4">
@@ -1209,21 +723,46 @@ export function CareerPage() {
                                     <Button
                                       size="standard"
                                       variant="secondary"
-                                      onClick={(e) => {
+                                      onClick={async (e) => {
                                         e.stopPropagation();
-                                        if (navigator.share) {
-                                          navigator.share({
-                                            title: `${job.title} | Exxonim Consult`,
-                                            text: `Check out this role: ${job.title} | Exxonim Consult`,
-                                            url: window.location.href,
-                                          }).catch(() => {});
-                                        } else {
-                                          navigator.clipboard.writeText(window.location.href);
+                                        try {
+                                          if (navigator.share) {
+                                            await navigator.share({
+                                              title: `${job.title} | Exxonim Consult`,
+                                              text: `Check out this role: ${job.title} | Exxonim Consult`,
+                                              url: window.location.href,
+                                            });
+                                          } else {
+                                            await navigator.clipboard.writeText(window.location.href);
+                                          }
+                                          setShareStatus(prev => ({ ...prev, [job.id]: 'success' }));
+                                          setTimeout(() => {
+                                            setShareStatus(prev => ({ ...prev, [job.id]: 'idle' }));
+                                          }, 3000);
+                                        } catch {
+                                          setShareStatus(prev => ({ ...prev, [job.id]: 'error' }));
+                                          setTimeout(() => {
+                                            setShareStatus(prev => ({ ...prev, [job.id]: 'idle' }));
+                                          }, 3000);
                                         }
                                       }}
                                     >
-                                      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" /></svg>
-                                      Share
+                                      {shareStatus[job.id] === 'success' ? (
+                                        <>
+                                          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+                                          Copied!
+                                        </>
+                                      ) : shareStatus[job.id] === 'error' ? (
+                                        <>
+                                          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
+                                          Failed
+                                        </>
+                                      ) : (
+                                        <>
+                                          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" /></svg>
+                                          Share
+                                        </>
+                                      )}
                                     </Button>
                                   </div>
                                 </div>

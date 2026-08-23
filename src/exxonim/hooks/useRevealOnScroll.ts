@@ -72,19 +72,10 @@ export function useRevealOnScroll(pathname?: string) {
       });
     }
 
-    const autoDisconnectTimer = setTimeout(() => {
-      mutationObserver.disconnect();
-      if (debounceTimer) {
-        clearTimeout(debounceTimer);
-        debounceTimer = null;
-      }
-    }, 3000);
-
     const safetyTimer = setTimeout(() => {
       document.querySelectorAll("[data-reveal]:not(.revealed)").forEach((el) => {
         el.classList.add("revealed");
       });
-      observer.disconnect();
     }, 3000);
 
     return () => {
@@ -93,7 +84,6 @@ export function useRevealOnScroll(pathname?: string) {
       observer.disconnect();
       observerRef.current = null;
       if (debounceTimer) clearTimeout(debounceTimer);
-      clearTimeout(autoDisconnectTimer);
       clearTimeout(safetyTimer);
     };
   }, []);

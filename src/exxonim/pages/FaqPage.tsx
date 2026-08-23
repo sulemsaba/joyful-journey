@@ -92,6 +92,7 @@ function FaqAccordionItem({
 
       {/* Expandable answer */}
       <div
+        aria-hidden={!isOpen}
         className={`grid transition-transform duration-300 ease-in-out ${
           isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
@@ -236,7 +237,7 @@ export function FaqPage() {
   if (!content) return null;
 
   return (
-    <>
+    <div data-reveal>
             <FaqStructuredData items={faqItems} />
             <StructuredData heroTitle={content.hero.title} heroDescription={content.hero.description} breadcrumbs={[{ name: 'FAQ', path: routes.faq }]} pageType="FAQPage" />
 
@@ -246,7 +247,7 @@ export function FaqPage() {
             </div>
 
             {/* ─── Two-Column FAQ Section ─── */}
-            <section className="pb-16 md:pb-24">
+            <section className="pb-16 md:pb-24" data-reveal>
               <div className="max-w-[1240px] px-4 sm:px-6 lg:px-8 mx-auto pt-8 md:pt-14">
                 <div className="grid lg:grid-cols-[2fr_3fr] lg:gap-16 gap-10 items-start">
 
@@ -367,6 +368,6 @@ export function FaqPage() {
             >
               <NewsletterForm />
             </UnifiedCtaSection>
-    </>
+    </div>
   );
 }

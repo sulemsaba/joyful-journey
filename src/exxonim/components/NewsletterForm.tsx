@@ -55,11 +55,11 @@ export function NewsletterForm({ source }: { source?: string } = {}) {
     setSubmitError('');
   };
 
-  // Auto-return to the input after a short while so the CTA is ready for the
+  // Auto-return to the input after a delay so the CTA is ready for the
   // next signup - no click required to proceed.
   useEffect(() => {
     if (!submitted) return;
-    const timer = setTimeout(handleReset, 5000);
+    const timer = setTimeout(handleReset, 20000);
     return () => clearTimeout(timer);
   }, [submitted]);
 

@@ -163,7 +163,8 @@ export function DesktopNavigation({
             setDesktopMenu("services");
             preloadRoute(normalizePathname(routes.services));
           }}
-          onFocusCapture={() => setDesktopMenu("services")}
+          onFocus={() => setDesktopMenu("services")}
+          tabIndex={0}
         >
           <SmartLink
             href={routes.services}
@@ -193,7 +194,8 @@ export function DesktopNavigation({
             setDesktopMenu("resources");
             preloadRoute(normalizePathname(routes.resources));
           }}
-          onFocusCapture={() => setDesktopMenu("resources")}
+          onFocus={() => setDesktopMenu("resources")}
+          tabIndex={0}
         >
           <SmartLink
             href={routes.resources}

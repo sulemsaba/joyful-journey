@@ -29,7 +29,7 @@ function ContentPage({
   structuredBreadcrumbs,
 }: ContentPageProps) {
   return (
-    <>
+    <div data-reveal>
       <StructuredData
         heroTitle={title}
         heroDescription={description}
@@ -40,7 +40,7 @@ function ContentPage({
             <Breadcrumb items={breadcrumbItems} />
           )}
         </div>
-<section className="pb-16 relative bg-[linear-gradient(180deg,var(--color-surface)_0%,var(--color-page)_100%)] backdrop-blur-[8px]">
+<section className="pb-16 relative bg-[linear-gradient(180deg,var(--color-surface)_0%,var(--color-page)_100%)] backdrop-blur-[8px]" data-reveal>
         <div className="max-w-[1240px] px-4 sm:px-6 lg:px-8 mx-auto">
           <header className="mb-16 pt-8 md:pt-12">
             <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-elevated text-xs font-bold tracking-widest uppercase text-text-muted">
@@ -97,7 +97,7 @@ function ContentPage({
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 

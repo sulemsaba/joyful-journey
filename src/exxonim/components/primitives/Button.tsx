@@ -166,7 +166,7 @@ function Spinner() {
 export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
   function Button(
     {
-      size = 'hero',
+      size = 'standard',
       variant = 'primary',
       href,
       children,

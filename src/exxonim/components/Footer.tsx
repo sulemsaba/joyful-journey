@@ -90,7 +90,7 @@ function FooterLink({ label, href }: { label: string; href: string }) {
       href={href}
       className="inline-flex items-center py-1 text-footer-text text-xs sm:text-sm hover:text-footer-heading hover:translate-x-0.5 transition-colors duration-200 group"
     >
-      <span className="w-0 group-hover:w-2 h-0.5 bg-footer-heading rounded-full mr-0 group-hover:mr-2 transition-colors duration-200" />
+      <span className="w-0 group-hover:w-2 h-0.5 bg-footer-heading rounded-full mr-0 group-hover:mr-2 transition-all duration-200" />
       {label}
     </SmartLink>
   );

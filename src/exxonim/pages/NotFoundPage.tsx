@@ -80,7 +80,7 @@ export function NotFoundPage({ pathname }: NotFoundPageProps) {
   }, []);
 
   return (
-    <section className="relative flex min-h-[calc(100vh-60px)] flex-col items-center justify-center overflow-hidden px-6 py-16 text-center xl:min-h-[calc(100vh-68px)]">
+    <section className="relative flex min-h-[calc(100vh-60px)] flex-col items-center justify-center overflow-hidden px-6 py-16 text-center xl:min-h-[calc(100vh-68px)]" data-reveal>
       <SkyClouds />
 
       {/* Giant 404 - teal gradient dissolving into the clouds */}

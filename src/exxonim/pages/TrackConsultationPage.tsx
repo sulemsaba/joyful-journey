@@ -858,7 +858,7 @@ export function TrackConsultationPage() {
     rawCode.length === 6 && !isValidTrackingCode(normalizeTrackingCode(rawCode));
 
   return (
-    <main>
+    <main data-reveal>
       <StructuredData heroTitle="Track Your Consultation" heroDescription="Check the status of your consultation with Exxonim using your tracking code." breadcrumbs={[{ name: 'Track Consultation', path: routes.trackConsultation }]} />
       {/* ── Hero with tracking input (breadcrumb inside for smooth fade) ── */}
       <section className="relative overflow-hidden pb-16 md:pb-24">

@@ -298,6 +298,8 @@ export interface PhoneInputProps {
   className?: string;
   /** HTML id for the input */
   id?: string;
+  /** aria-describedby for the input (e.g. error message id) */
+  ariaDescribedby?: string;
   /** Disable the input */
   disabled?: boolean;
 }
@@ -314,6 +316,7 @@ export function PhoneInput({
   label = "Phone number",
   className,
   id: externalId,
+  ariaDescribedby,
   disabled = false,
 }: PhoneInputProps) {
   const generatedId = useId();
@@ -667,6 +670,7 @@ export function PhoneInput({
           required={required}
           disabled={disabled}
           placeholder={country.placeholder}
+          aria-describedby={ariaDescribedby}
           className={cn(
             // text-base (16px) on phones stops iOS Safari zooming on focus.
             "flex-1 min-w-0 px-3.5 py-3 bg-transparent text-text text-base sm:text-sm",

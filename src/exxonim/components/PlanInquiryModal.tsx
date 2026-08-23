@@ -108,14 +108,6 @@ export function PlanInquiryModal({
     return () => window.removeEventListener("keydown", handler);
   }, [open, onClose]);
 
-  /* Auto-close after success so the user proceeds without clicking "Done".
-     The inline confirmation is the proof; no toast needed. */
-  useEffect(() => {
-    if (!submissionResult) return;
-    const timer = setTimeout(() => onClose(), 3000);
-    return () => clearTimeout(timer);
-  }, [submissionResult, onClose]);
-
   /* ── Submission ── */
   const submissionMutation = useMutation({ mutationFn: submitPublicConsultation });
   const isSubmitting = submissionMutation.isPending;

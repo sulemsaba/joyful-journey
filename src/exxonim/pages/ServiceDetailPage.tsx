@@ -34,7 +34,7 @@ export function ServiceDetailPage() {
   const { data: catalog } = useServiceCatalog();
   // This service's FAQs from the single FAQ manager (tagged page="service:<slug>").
   const { items: managedFaq } = useFaqItems(slug ? `service:${slug}` : undefined);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   // Find this service in the catalog
   const allServices = catalog?.data?.services ?? [];
@@ -86,7 +86,7 @@ export function ServiceDetailPage() {
       ];
 
   return (
-    <>
+    <div data-reveal>
       <StructuredData
         heroTitle={service.title}
         heroDescription={service.short_description ?? undefined}
@@ -271,6 +271,7 @@ export function ServiceDetailPage() {
                 </button>
                 {/* Expandable answer - grid-rows animation */}
                 <div
+                  aria-hidden={openFaq !== i}
                   className={`grid transition-transform duration-300 ease-in-out ${
                     openFaq === i ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                   }`}
@@ -308,7 +309,7 @@ export function ServiceDetailPage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-4 md:gap-6">
               {relatedServices.map((rel) => (
                 <SmartLink
                   key={rel.id}
@@ -350,6 +351,6 @@ export function ServiceDetailPage() {
           </Button>
         </div>
       </UnifiedCtaSection>
-    </>
+    </div>
   );
 }

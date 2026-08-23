@@ -448,7 +448,7 @@ export function ResourceArticlePage({ slug }: ResourceArticlePageProps) {
           }
 
             return (
-            <div className="min-h-screen">
+            <div className="min-h-screen" data-reveal>
               <ArticleStructuredData post={post} />
               <ReadingProgressBar />
 

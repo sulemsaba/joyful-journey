@@ -424,7 +424,7 @@ export function ResourcesPage() {
   if (!page.content) return null;
 
   return (
-    <div>
+    <div data-reveal>
             <StructuredData heroTitle="Resources & Insights" heroDescription="Practical guidance for registration, compliance, and operational planning." breadcrumbs={[{ name: 'Resources', path: routes.resources }]} pageType="CollectionPage" />
             {/* ── Breadcrumb ── */}
             <div className="max-w-[1240px] px-4 sm:px-6 lg:px-8 mx-auto pt-4">

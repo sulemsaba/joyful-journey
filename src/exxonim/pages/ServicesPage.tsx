@@ -78,7 +78,7 @@ export function ServicesPage() {
   const { overview, catalog } = page.content;
 
   return (
-    <>
+    <div data-reveal>
       <StructuredData heroTitle={overview.title} heroDescription={overview.description} breadcrumbs={[{ name: 'Services', path: routes.services }]} />
 
       {/* Breadcrumb - matches About/Contact pattern */}
@@ -125,6 +125,6 @@ export function ServicesPage() {
           </Button>
         </div>
       </UnifiedCtaSection>
-    </>
+    </div>
   );
 }

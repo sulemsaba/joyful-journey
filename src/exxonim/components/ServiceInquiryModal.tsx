@@ -56,6 +56,7 @@ export function ServiceInquiryModal({
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [phoneValid, setPhoneValid] = useState(false);
+  const [email, setEmail] = useState("");
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [isSending, setIsSending] = useState(false);
@@ -68,6 +69,7 @@ export function ServiceInquiryModal({
       setFullName("");
       setPhone("");
       setPhoneValid(false);
+      setEmail("");
       setSubmitError(null);
       setSubmitted(false);
     }
@@ -93,14 +95,6 @@ export function ServiceInquiryModal({
     return () => window.removeEventListener("keydown", handler);
   }, [open, onClose]);
 
-  /* Auto-close after success so the user proceeds without clicking "Done".
-     No toast needed - the inline confirmation is the proof. */
-  useEffect(() => {
-    if (!submitted) return;
-    const timer = setTimeout(() => onClose(), 3000);
-    return () => clearTimeout(timer);
-  }, [submitted, onClose]);
-
   const submissionMutation = useMutation({ mutationFn: submitPublicConsultation });
   const isSubmitting = submissionMutation.isPending;
 
@@ -119,7 +113,7 @@ export function ServiceInquiryModal({
     try {
       await submissionMutation.mutateAsync({
         full_name: fullName.trim(),
-        email: null,
+        email: email.trim() || null,
         phone: phone || null, // E.164 from PhoneInput
         company: null,
         // Free-text column on the backend; the exact service title shows in the
@@ -251,18 +245,33 @@ export function ServiceInquiryModal({
                 />
               </div>
 
-              {/* Phone */}
-              <PhoneInput
-                value={phone}
-                onChange={(e164) => {
-                  setPhone(e164);
-                  const digits = e164.replace(/\D/g, "");
-                  setPhoneValid(digits.length >= 10);
-                }}
-                required
-              />
+               {/* Phone */}
+               <PhoneInput
+                 value={phone}
+                 onChange={(e164) => {
+                   setPhone(e164);
+                   const digits = e164.replace(/\D/g, "");
+                   setPhoneValid(digits.length >= 10);
+                 }}
+                 required
+               />
 
-              {submitError && (
+               {/* Email - optional */}
+               <div>
+                 <label htmlFor={`${nameId}-email`} className="block text-xs sm:text-sm font-semibold text-text mb-1.5">
+                   Email <span className="text-text-soft font-normal">(optional)</span>
+                 </label>
+                 <input
+                   id={`${nameId}-email`}
+                   type="email"
+                   value={email}
+                   onChange={(e) => setEmail(e.target.value)}
+                   placeholder="you@example.com"
+                   className={inputCls}
+                 />
+               </div>
+
+               {submitError && (
                 <div className="p-3 rounded-xl bg-accent-soft border border-border-soft" role="alert">
                   <p className="text-accent-hover text-sm">{submitError}</p>
                 </div>

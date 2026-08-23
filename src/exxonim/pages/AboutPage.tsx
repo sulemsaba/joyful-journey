@@ -31,7 +31,7 @@ export function AboutPage() {
   const differentiators = content.differentiators ?? [];
 
   return (
-    <>
+    <div data-reveal>
       <StructuredData
         heroTitle={content.hero.title}
         heroDescription={content.hero.description}
@@ -255,6 +255,6 @@ export function AboutPage() {
           </Button>
         </div>
       </UnifiedCtaSection>
-    </>
+    </div>
   );
 }

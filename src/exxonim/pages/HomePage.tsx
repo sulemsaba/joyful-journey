@@ -7,6 +7,7 @@ import { ServicePackagesSection } from "@/exxonim/components/ServicePlansSection
 import { ProviderSection } from "@/exxonim/components/ProviderSection";
 import { StackSection } from "@/exxonim/components/StackSection";
 import { StructuredData } from "@/exxonim/components/StructuredData";
+import { Container } from "@/exxonim/components/primitives/Container";
 import { useBlogPosts } from "@/exxonim/hooks/useBlogPosts";
 import { useResolvedPageSeo } from "@/exxonim/hooks/useResolvedSeo";
 import { routes } from "@/exxonim/routes";
@@ -23,14 +24,22 @@ import { fallbackHomePage } from "@/exxonim/content/fallbackPublicContent";
 export function HomePage() {
   const { data: blogPosts = [] } = useBlogPosts();
 
-  const homeContent = fallbackHomePage.content!;
+  const homeContent = fallbackHomePage.content;
+  if (!homeContent) {
+    return (
+      <Container className="py-20 text-center">
+        <h1 className="text-2xl font-bold text-text mb-4">Welcome</h1>
+        <p className="text-text-muted">Loading...</p>
+      </Container>
+    );
+  }
   useResolvedPageSeo(fallbackHomePage, routes.home);
 
   const homePosts = getHomeBlogPosts(blogPosts);
   const featuredPosts = homePosts.length > 0 ? homePosts : blogPosts.slice(0, 4);
 
   return (
-    <>
+    <div data-reveal>
       <StructuredData
         heroTitle={homeContent.hero.title}
         heroDescription={homeContent.hero.description}
@@ -61,6 +70,6 @@ export function HomePage() {
       >
         <NewsletterForm />
       </UnifiedCtaSection>
-    </>
+    </div>
   );
 }
