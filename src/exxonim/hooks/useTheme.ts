@@ -57,31 +57,36 @@ export function useTheme() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
 
-    // The favicon follows the system/browser theme (prefers-color-scheme),
-    // NOT the website's manual theme toggle. The <head> contains two <link>
-    // elements - #favicon-light and #favicon-dark - and the browser picks the
-    // right one based on OS preference via the media attribute.
-    // We restore the original attributes so the media-query switching stays active
-    // (in case anything rewrites them elsewhere).
-    const lightHrefs: Record<string, string> = {
-      "favicon-light": "/branding/exxonim-favicon-light.png",
-    };
-    const darkHrefs: Record<string, string> = {
-      "favicon-dark": "/branding/exxonim-favicon-dark.png",
-    };
+    const FAVICON_LIGHT = "/branding/exxonim-favicon-light-48.png";
+    const FAVICON_DARK = "/branding/exxonim-favicon-dark-48.png";
 
-    for (const id of Object.keys(lightHrefs)) {
-      const el = document.getElementById(id) as HTMLLinkElement | null;
-      if (el) {
-        el.href = lightHrefs[id];
-        el.media = "";
-      }
+    function applyFavicon() {
+      const isDark =
+        typeof window !== "undefined" &&
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const link = document.createElement("link");
+      link.rel = "icon";
+      link.type = "image/png";
+      link.sizes = "48x48";
+      link.href = isDark ? FAVICON_DARK : FAVICON_LIGHT;
+      const old = document.getElementById("favicon-dynamic") as HTMLLinkElement | null;
+      if (old) old.remove();
+      link.id = "favicon-dynamic";
+      document.head.appendChild(link);
     }
-    for (const id of Object.keys(darkHrefs)) {
-      const el = document.getElementById(id) as HTMLLinkElement | null;
-      if (el) {
-        el.href = darkHrefs[id];
-        el.media = "(prefers-color-scheme: dark)";
+
+    applyFavicon();
+
+    if (typeof window !== "undefined" && window.matchMedia) {
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      const handler = () => applyFavicon();
+      if (mq.addEventListener) {
+        mq.addEventListener("change", handler);
+        return () => mq.removeEventListener("change", handler);
+      } else if ((mq as MediaQueryList).addListener) {
+        (mq as MediaQueryList).addListener(handler);
+        return () => (mq as MediaQueryList).removeListener(handler);
       }
     }
   }, [theme]);

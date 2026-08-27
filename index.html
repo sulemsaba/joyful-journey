@@ -34,10 +34,9 @@
       (function(){try{var t=localStorage.getItem('exxonim-theme')||localStorage.getItem('koro-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()
     </script>
 
-    <!-- Favicons (light for light OS theme, dark for dark OS theme) -->
-    <link rel="icon" type="image/png" href="/branding/exxonim-favicon-light.png" id="favicon-light" />
-    <link rel="icon" type="image/png" href="/branding/exxonim-favicon-dark.png" media="(prefers-color-scheme: dark)" id="favicon-dark" />
-    <link rel="apple-touch-icon" href="/branding/exxonim-favicon-light.png" />
+    <!-- Favicon: light default. useTheme.ts swaps this dynamically based on prefers-color-scheme -->
+    <link rel="icon" type="image/png" sizes="48x48" href="/branding/exxonim-favicon-light-48.png" id="favicon-light" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/branding/exxonim-favicon-light-48.png" />
 
     <!-- PWA: installable web app manifest + theme-color. theme-color tints the
          mobile browser UI (address bar) and is theme-aware so it matches the
@@ -224,7 +223,7 @@
       "name": "Exxonim Consult",
       "url": "https://consult.exxonim.tz/",
       "image": "https://consult.exxonim.tz/og-image.png",
-      "logo": "https://consult.exxonim.tz/branding/exxonim-favicon-light.png",
+      "logo": "https://consult.exxonim.tz/branding/exxonim-favicon-light-48.png",
       "description": "Company registration, TIN, licensing, work permits, NGO registration, statutory filing and annual compliance in Tanzania — handled end to end.",
       "telephone": "+255794689099",
       "email": "info@exxonim.tz",
