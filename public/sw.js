@@ -16,9 +16,9 @@
  * - HTML pages — always fetched fresh (stale-while-revalidate)
  */
 
-const CACHE_NAME = 'exxonim-v3';
-const STATIC_CACHE = 'exxonim-static-v4';
-const IMAGE_CACHE = 'exxonim-images-v4';
+const CACHE_NAME = 'exxonim-v4';
+const STATIC_CACHE = 'exxonim-static-v5';
+const IMAGE_CACHE = 'exxonim-images-v5';
 
 // Assets to cache immediately on install (critical path)
 const PRECACHE_URLS = [

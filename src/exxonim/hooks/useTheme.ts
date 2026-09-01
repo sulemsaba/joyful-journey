@@ -18,6 +18,22 @@ type ViewTransitionDocument = Document & {
 /** Class on <html> while a theme view-transition is in flight (see globals.css). */
 const SWAP_CLASS = "theme-swapping";
 
+/**
+ * Swap the active favicon by toggling the `disabled` property on the two
+ * <link rel="icon"> tags declared in index.html. Disabled links are ignored
+ * by the browser, so toggling which one is active switches the tab favicon
+ * without a page reload. This is the technique that actually works in
+ * Chrome/Firefox/Safari after page load.
+ */
+function syncFaviconToBrowserTheme() {
+  if (typeof window === "undefined" || !window.matchMedia) return;
+  const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const light = document.getElementById("favicon-light") as HTMLLinkElement | null;
+  const dark = document.getElementById("favicon-dark") as HTMLLinkElement | null;
+  if (light) light.disabled = isDark;
+  if (dark) dark.disabled = !isDark;
+}
+
 function getStoredTheme(): Theme | null {
   if (typeof window === "undefined") {
     return null;
@@ -57,30 +73,11 @@ export function useTheme() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
 
-    const FAVICON_LIGHT = "/branding/exxonim-favicon-light-48.png";
-    const FAVICON_DARK = "/branding/exxonim-favicon-dark-48.png";
-
-    function applyFavicon() {
-      const isDark =
-        typeof window !== "undefined" &&
-        window.matchMedia &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const link = document.createElement("link");
-      link.rel = "icon";
-      link.type = "image/png";
-      link.sizes = "48x48";
-      link.href = isDark ? FAVICON_DARK : FAVICON_LIGHT;
-      const old = document.getElementById("favicon-dynamic") as HTMLLinkElement | null;
-      if (old) old.remove();
-      link.id = "favicon-dynamic";
-      document.head.appendChild(link);
-    }
-
-    applyFavicon();
+    syncFaviconToBrowserTheme();
 
     if (typeof window !== "undefined" && window.matchMedia) {
       const mq = window.matchMedia("(prefers-color-scheme: dark)");
-      const handler = () => applyFavicon();
+      const handler = () => syncFaviconToBrowserTheme();
       if (mq.addEventListener) {
         mq.addEventListener("change", handler);
         return () => mq.removeEventListener("change", handler);

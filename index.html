@@ -34,8 +34,11 @@
       (function(){try{var t=localStorage.getItem('exxonim-theme')||localStorage.getItem('koro-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()
     </script>
 
-    <!-- Favicon: light default. useTheme.ts swaps this dynamically based on prefers-color-scheme -->
+    <!-- Favicons: both light and dark are declared; useTheme.ts toggles the
+         disabled attribute on the wrong one to switch the active favicon
+         when the user changes their browser/OS theme. -->
     <link rel="icon" type="image/png" sizes="48x48" href="/branding/exxonim-favicon-light-48.png" id="favicon-light" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/branding/exxonim-favicon-dark-48.png" id="favicon-dark" disabled />
     <link rel="apple-touch-icon" sizes="180x180" href="/branding/exxonim-favicon-light-48.png" />
 
     <!-- PWA: installable web app manifest + theme-color. theme-color tints the
