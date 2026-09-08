@@ -97,6 +97,26 @@ export function Navigation({
   // simply looked empty. The footer is a dark panel and keeps its own logo.
   const logoFallbackSrc =
     theme === 'dark' ? fallbackBrand.darkLogoSrc : fallbackBrand.lightLogoSrc;
+
+  // Show the bundled logo at once and only swap in the configured one after it
+  // has actually loaded. Pointing the <img> straight at the configured URL and
+  // waiting for onError meant the header sat empty for as long as that request
+  // took to fail, which with the current setting (/logo.svg, not published on
+  // this host) is every single load: the logo appeared to vanish and come back.
+  const [resolvedLogoSrc, setResolvedLogoSrc] = useState(logoFallbackSrc);
+  useEffect(() => {
+    if (!logoSrc || logoSrc === logoFallbackSrc) {
+      setResolvedLogoSrc(logoFallbackSrc);
+      return;
+    }
+    let cancelled = false;
+    setResolvedLogoSrc(logoFallbackSrc);
+    const probe = new Image();
+    probe.onload = () => { if (!cancelled) setResolvedLogoSrc(logoSrc); };
+    probe.onerror = () => { if (!cancelled) setResolvedLogoSrc(logoFallbackSrc); };
+    probe.src = logoSrc;
+    return () => { cancelled = true; };
+  }, [logoSrc, logoFallbackSrc]);
   const mobilePanelRef = useRef<HTMLDivElement>(null);
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const servicesMenuId = useId();
@@ -223,7 +243,7 @@ export function Navigation({
             className="relative flex items-center min-w-0"
           >
             <img
-              src={logoSrc}
+              src={resolvedLogoSrc}
               alt={brand.name}
               width="160"
               height="44"
@@ -326,7 +346,7 @@ export function Navigation({
             className="relative flex items-center min-w-0 ml-4 2xl:ml-8"
           >
             <img
-              src={logoSrc}
+              src={resolvedLogoSrc}
               alt={brand.name}
               width="140"
               height="44"

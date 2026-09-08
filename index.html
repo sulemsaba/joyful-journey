@@ -39,16 +39,13 @@
       (function(){try{var t=localStorage.getItem('exxonim-theme')||localStorage.getItem('koro-theme');if(t!=='light'&&t!=='dark'){t='light'}document.documentElement.dataset.theme=t}catch(e){}})()
     </script>
 
-    <!-- A plain, always-enabled icon first, and a real file at /favicon.ico.
-         Search engines look for the root /favicon.ico and for an ordinary
-         <link rel="icon">; this site had neither. It served only the two
-         theme-toggled links below, one of which always carries `disabled`,
-         which is not something a crawler is obliged to reason about. Google
-         showed a blank circle beside the result for exactly that reason.
-         Only the .ico is declared here, deliberately: a second, larger PNG
-         would out-rank the 48px pair below in browsers that pick by size, and
-         the theme toggle would stop having any effect in the tab. -->
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <!-- There is a real /favicon.ico at the site root for search engines, which
+         fetch that path by convention. It is deliberately NOT declared as a
+         <link> here: `sizes="any"` marks an icon as scalable and Chrome then
+         prefers it over everything else, so the theme-swapped pair below
+         stopped reaching the tab and the light-mode icon showed even in a dark
+         browser. The root file still answers crawlers; the links below own the
+         tab. -->
 
     <!-- Favicons: both light and dark are declared; useTheme.ts toggles the
          disabled attribute on the wrong one to switch the active favicon
@@ -61,6 +58,17 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/branding/exxonim-favicon-light-48.png" id="favicon-light" />
     <link rel="icon" type="image/png" sizes="48x48" href="/branding/exxonim-favicon-dark-48.png" id="favicon-dark" disabled />
     <link rel="apple-touch-icon" sizes="180x180" href="/branding/exxonim-favicon-light-48.png" />
+
+    <!-- Pick the tab icon before first paint. The markup above has to commit to
+         one of the two, and it commits to light; useTheme.ts only corrects that
+         once React has mounted, so a dark browser showed the light icon first
+         and swapped afterwards. This runs immediately after the links exist,
+         so the right one is chosen straight away. It reads
+         prefers-color-scheme, the browser's own appearance setting, and not
+         the light/dark toggle on the site. -->
+    <script>
+      (function(){try{var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var l=document.getElementById('favicon-light'),k=document.getElementById('favicon-dark');if(l)l.disabled=!!d;if(k)k.disabled=!d}catch(e){}})()
+    </script>
 
     <!-- PWA: installable web app manifest + theme-color. theme-color tints the
          mobile browser UI (address bar) and is theme-aware so it matches the
