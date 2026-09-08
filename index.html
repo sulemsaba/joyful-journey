@@ -45,16 +45,19 @@
          theme-toggled links below, one of which always carries `disabled`,
          which is not something a crawler is obliged to reason about. Google
          showed a blank circle beside the result for exactly that reason.
-         Browsers take the last matching icon, so the theme toggle below still
-         wins in the tab. -->
+         Only the .ico is declared here, deliberately: a second, larger PNG
+         would out-rank the 48px pair below in browsers that pick by size, and
+         the theme toggle would stop having any effect in the tab. -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/branding/exxonim-favicon-96.png" />
 
     <!-- Favicons: both light and dark are declared; useTheme.ts toggles the
          disabled attribute on the wrong one to switch the active favicon
-         when the user changes their browser/OS theme.
-         NOTE: exxonim-favicon-light-48.png and -dark-48.png are currently the
-         same file byte for byte, so this toggle changes nothing visible. -->
+         when the user changes their browser/OS theme. This follows
+         prefers-color-scheme, which is the browser's own appearance setting,
+         not the light/dark toggle on the site itself.
+         Both 48px files were previously generated from the light artwork, so
+         they were identical and the toggle swapped one icon for a copy of
+         itself; the dark one is now built from the dark artwork. -->
     <link rel="icon" type="image/png" sizes="48x48" href="/branding/exxonim-favicon-light-48.png" id="favicon-light" />
     <link rel="icon" type="image/png" sizes="48x48" href="/branding/exxonim-favicon-dark-48.png" id="favicon-dark" disabled />
     <link rel="apple-touch-icon" sizes="180x180" href="/branding/exxonim-favicon-light-48.png" />
