@@ -91,6 +91,12 @@ export function Navigation({
 }: NavigationProps) {
   const brandName = company.name?.trim() || brand.name;
   const logoSrc = theme === 'dark' ? brand.darkLogoSrc : brand.lightLogoSrc;
+  // When the configured logo cannot be loaded, fall back to the bundled asset
+  // for THIS theme. It used to fall back to the dark-background logo whatever
+  // the theme was, so a light page swapped in the white wordmark and the header
+  // simply looked empty. The footer is a dark panel and keeps its own logo.
+  const logoFallbackSrc =
+    theme === 'dark' ? fallbackBrand.darkLogoSrc : fallbackBrand.lightLogoSrc;
   const mobilePanelRef = useRef<HTMLDivElement>(null);
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const servicesMenuId = useId();
@@ -226,7 +232,7 @@ export function Navigation({
                 const img = event.currentTarget;
                 if (img.dataset.fallbackApplied) return;
                 img.dataset.fallbackApplied = "true";
-                img.src = fallbackBrand.darkLogoSrc;
+                img.src = logoFallbackSrc;
               }}
               className="block h-10 sm:h-11 w-auto"
             />
@@ -329,7 +335,7 @@ export function Navigation({
                 const img = event.currentTarget;
                 if (img.dataset.fallbackApplied) return;
                 img.dataset.fallbackApplied = "true";
-                img.src = fallbackBrand.darkLogoSrc;
+                img.src = logoFallbackSrc;
               }}
               className="block h-11 w-auto"
             />

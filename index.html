@@ -24,14 +24,19 @@
     <link rel="canonical" href="https://consult.exxonim.tz/" data-exxonim="canonical" />
     <title>Business Setup, Compliance & Permits Tanzania | Exxonim Consult</title>
 
-    <!-- Blocking script: read saved theme from localStorage and set data-theme
+    <!-- Blocking script: read saved theme from localStorage and set data-theme.
+         A first-time visitor gets light, not their operating system's setting:
+         this is a public brochure site whose artwork and photography are made
+         for the light palette, and a visitor on a dark laptop was being shown
+         the dark treatment before ever choosing it. Someone who picks dark with
+         the toggle keeps it, because that choice is what localStorage holds.
          BEFORE first paint, preventing a flash of the wrong theme.
          This ensures the correct logo shows instantly (CSS uses html[data-theme]
          for logo visibility — no React dependency).
-         First-time visitors (no saved theme) get light — the primary design
-         system — unless their OS explicitly prefers dark. -->
+         First-time visitors (no saved theme) get light, the primary design
+         system. -->
     <script>
-      (function(){try{var t=localStorage.getItem('exxonim-theme')||localStorage.getItem('koro-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()
+      (function(){try{var t=localStorage.getItem('exxonim-theme')||localStorage.getItem('koro-theme');if(t!=='light'&&t!=='dark'){t='light'}document.documentElement.dataset.theme=t}catch(e){}})()
     </script>
 
     <!-- Favicons: both light and dark are declared; useTheme.ts toggles the
