@@ -101,9 +101,11 @@ const DAYS_EAT = ["sunday", "monday", "tuesday", "wednesday", "thursday", "frida
 
 async function fetchHolidaysToday(): Promise<string[]> {
   try {
-    const today = new Date().toISOString().split("T")[0];
+    // Today in Dar es Salaam, not UTC: before 03:00 EAT the UTC date is still
+    // yesterday. en-CA formats as YYYY-MM-DD.
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Dar_es_Salaam" }).format(new Date());
     const response = await api.get<{ items: { name: string; holidayDate: string; isRecurring: boolean }[] }>(
-      `${apiRoutes.public.holidays}?date=${today}`
+      `${apiRoutes.public.holidays.list}?date=${today}`
     );
     return response.data.items.map(h => h.name);
   } catch {

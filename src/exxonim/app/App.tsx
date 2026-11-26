@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Routes, Route, useLocation, useNavigationType, useParams } from "react-router-dom";
+import { usePageviews } from "./usePageviews";
 import { Footer } from "@/exxonim/components/Footer";
 import { Navigation } from "@/exxonim/components/Navigation";
 import { ShellStatusNotice } from "@/exxonim/components/ShellStatusNotice";
@@ -178,6 +179,7 @@ export function App({ onReady }: { onReady?: () => void }) {
   const { theme, toggleTheme } = useTheme();
   const shell = usePublicShell();
   useContentVersion();
+  usePageviews();
   const location = useLocation();
   const readyFired = useRef(false);
 
