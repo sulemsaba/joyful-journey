@@ -82,7 +82,8 @@ import type {
   ResourcesPageContent,
 } from '@/exxonim/types';
 import { StructuredData } from '@/exxonim/components/StructuredData';
-import { buildResourcesBlogLayout, formatBlogDate, getAuthorInitials, getBlogSearchText, getVisibleBlogPosts } from "@/exxonim/utils/blog";
+import { buildResourcesBlogLayout, formatBlogDate, getBlogSearchText, getVisibleBlogPosts } from "@/exxonim/utils/blog";
+import { AuthorAvatar } from "@/exxonim/components/AuthorAvatar";
 import { Button } from "@/exxonim/components/primitives/Button";
 import { useViewportPreloadMany } from "@/exxonim/hooks/useViewportPreload";
 
@@ -153,13 +154,12 @@ function renderTopHeroByline(post: BlogPost) {
   const authorName = post.author?.name ?? "Exxonim Team";
   return (
     <div className="mt-4 flex items-center gap-2.5">
-      {post.author?.avatarSrc ? (
-        <img className="h-8 w-8 flex-none rounded-full object-cover ring-2 ring-white/30" src={post.author.avatarSrc} alt="" loading="lazy" />
-      ) : (
-        <span className="inline-flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white/15 text-xs font-bold text-white ring-2 ring-white/20" aria-hidden="true">
-          {getAuthorInitials(authorName)}
-        </span>
-      )}
+      <AuthorAvatar
+        name={authorName}
+        src={post.author?.avatarSrc}
+        imgClassName="h-8 w-8 flex-none rounded-full object-cover ring-2 ring-white/30"
+        fallbackClassName="inline-flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white/15 text-xs font-bold text-white ring-2 ring-white/20"
+      />
       <span className="text-sm font-semibold text-white">{authorName}</span>
     </div>
   );

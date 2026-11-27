@@ -1,7 +1,8 @@
 import { memo } from "react";
 import { resourceArticlePath } from "@/exxonim/routes";
 import type { BlogPost } from "@/exxonim/types";
-import { formatBlogDate, getAuthorInitials } from "@/exxonim/utils/blog";
+import { formatBlogDate } from "@/exxonim/utils/blog";
+import { AuthorAvatar } from "./AuthorAvatar";
 import { SmartLink } from "./primitives/SmartLink";
 
 /**
@@ -81,21 +82,12 @@ export const BlogCard = memo(function BlogCard({ post }: { post: BlogPost }) {
         </p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-4">
           <span className="inline-flex min-w-0 items-center gap-2.5">
-            {post.author?.avatarSrc ? (
-              <img
-                className="h-[30px] w-[30px] flex-none rounded-full object-cover"
-                src={post.author.avatarSrc}
-                alt=""
-                loading="lazy"
-              />
-            ) : (
-              <span
-                aria-hidden="true"
-                className="inline-flex h-[30px] w-[30px] flex-none items-center justify-center rounded-full bg-gradient-to-b from-accent/15 to-accent/30 text-2xs font-bold text-text"
-              >
-                {getAuthorInitials(authorName)}
-              </span>
-            )}
+            <AuthorAvatar
+              name={authorName}
+              src={post.author?.avatarSrc}
+              imgClassName="h-[30px] w-[30px] flex-none rounded-full object-cover"
+              fallbackClassName="inline-flex h-[30px] w-[30px] flex-none items-center justify-center rounded-full bg-gradient-to-b from-accent/15 to-accent/30 text-2xs font-bold text-text"
+            />
             <span className="truncate text-xs font-bold text-text">{authorName}</span>
           </span>
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-bold text-accent">

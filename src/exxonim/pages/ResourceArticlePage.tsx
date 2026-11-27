@@ -142,6 +142,7 @@ function ArticleStructuredData({ post }: { post: BlogPost }) {
   );
 }
 import {
+  coverCreditLine,
   getBlogArticleIntro,
   getRelatedBlogPosts,
   getRenderableBlogHtml,
@@ -525,7 +526,8 @@ export function ResourceArticlePage({ slug }: ResourceArticlePageProps) {
                        *  - Slight rounding (rounded-lg) for the hero image.
                        *  - BACKEND: Recommend 16:9 aspect ratio, min 1200×675px, WebP.
                        */}
-                      <div className="relative w-full rounded-lg overflow-hidden mb-8">
+                      <figure className="m-0 mb-8">
+                      <div className="relative w-full rounded-lg overflow-hidden">
                         {post.coverImageSrc ? (
                           <>
                             <img
@@ -550,6 +552,25 @@ export function ResourceArticlePage({ slug }: ResourceArticlePageProps) {
                           </div>
                         )}
                       </div>
+                      {/* Photo credit, typed by staff in the blog editor when the
+                          cover came from someone else (Unsplash, Pexels...). */}
+                      {post.coverImageSrc && post.coverCredit ? (
+                        <figcaption className="mt-2.5 text-xs leading-snug text-text-muted">
+                          {post.coverCreditUrl ? (
+                            <a
+                              href={post.coverCreditUrl}
+                              target="_blank"
+                              rel="noopener noreferrer nofollow"
+                              className="text-inherit underline decoration-border-strong underline-offset-2 transition-colors hover:text-text hover:decoration-current"
+                            >
+                              {coverCreditLine(post.coverCredit)}
+                            </a>
+                          ) : (
+                            coverCreditLine(post.coverCredit)
+                          )}
+                        </figcaption>
+                      ) : null}
+                      </figure>
 
                       {/* ── Key highlights ── author-written takeaways from
                            content.highlights; shown to readers (previously only

@@ -40,6 +40,8 @@ export interface ApiBlogPost {
   };
   featured_image_url?: string | null;
   cover_alt?: string | null;
+  cover_credit?: string | null;
+  cover_credit_url?: string | null;
   media_label?: string | null;
   featured_slot?: string | null;
   featured_on_home: boolean;

@@ -24,7 +24,8 @@
  */
 
 import { lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, ChevronLeft, ChevronRight, Star, X, Users, Globe, Building2, Heart } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Quote, Star, X, Users, Globe, Building2, Heart } from "lucide-react";
+import { AuthorAvatar } from "./AuthorAvatar";
 import { Container } from "./primitives/Container";
 import { Button } from "./primitives/Button";
 /* Lazy: the inquiry modal pulls in PhoneInput + the country-flag set. Loading
@@ -258,142 +259,159 @@ const segmentPlans: Record<SegmentKey, SegmentPlan[]> = {
 };
 
 /* ═══════════════════════════════════════════════════════════════
- * TestimonialCard
+ * Testimonials
+ *
+ * Each card is as tall as its words, so the client's name and role always
+ * show (a fixed-height card used to cut them off). With more than one quote
+ * the row scrolls sideways, the next card peeks in from the right, and
+ * arrows with a "1 / 3" count sit under the heading. Stars follow the rating
+ * set in the admin.
  * ═══════════════════════════════════════════════════════════════ */
+function TestimonialStars({ rating = 5 }: { rating?: number }) {
+  const r = Math.min(5, Math.max(1, Math.round(rating)));
+  return (
+    <p className="m-0 flex items-center gap-1" role="img" aria-label={`${r} out of 5 stars`}>
+      {Array.from({ length: 5 }, (_, i) => (
+        <Star
+          key={i}
+          aria-hidden="true"
+          className={cn("h-4 w-4", i < r ? "fill-current text-star" : "text-text-soft")}
+        />
+      ))}
+    </p>
+  );
+}
+
 const TestimonialCard = memo(function TestimonialCard({
   testimonial,
 }: {
   testimonial: Testimonial;
 }) {
   return (
-    <article
-      className="flex h-[200px] md:h-[220px] flex-col rounded-2xl border border-border-soft bg-surface py-5 md:py-6 px-4 mx-1"
+    <figure
+      className="m-0 flex h-full flex-col rounded-2xl border border-border-soft bg-surface p-6 shadow-sm sm:p-8"
       aria-label={`Testimonial from ${testimonial.name}`}
     >
-      {/* role="img" so the aria-label is permitted (a paragraph role can't be
-          named by aria-label) - the five icons are one labelled rating graphic. */}
-      <p className="flex items-center gap-0.5 text-star mb-3" role="img" aria-label="5 out of 5 stars">
-        {[...Array(5)].map((_, i) => (
-          <Star key={i} className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-        ))}
-      </p>
-      <p className="text-sm leading-relaxed text-text-muted flex-1">
-        &ldquo;{testimonial.quote}&rdquo;
-      </p>
-      <div className="mt-auto flex items-center gap-2.5">
-        {testimonial.avatar_url ? (
-          <img
-            src={testimonial.avatar_url}
-            alt={testimonial.name}
-            className="h-8 w-8 shrink-0 rounded-full object-cover"
-            loading="lazy"
-          />
-        ) : (
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-2xs font-bold text-accent-contrast">
-            {testimonial.initials}
-          </div>
-        )}
-        <div>
-          <p className="text-sm font-semibold text-text">{testimonial.name}</p>
-          <p className="text-xs text-text-muted">{testimonial.role}</p>
-        </div>
+      <div className="flex items-start justify-between gap-4">
+        <TestimonialStars rating={testimonial.rating} />
+        <Quote aria-hidden="true" strokeWidth={0} className="-mt-1 h-9 w-9 shrink-0 fill-current text-accent/15" />
       </div>
-    </article>
+      <blockquote className="m-0 mt-5 flex-1">
+        <p className="m-0 text-lg leading-relaxed text-text text-pretty sm:text-xl sm:leading-relaxed">
+          &ldquo;{testimonial.quote}&rdquo;
+        </p>
+      </blockquote>
+      <figcaption className="mt-6 flex items-center gap-3 border-t border-border-soft pt-5">
+        <AuthorAvatar
+          name={testimonial.name}
+          src={testimonial.avatar_url ?? undefined}
+          imgClassName="h-11 w-11 shrink-0 rounded-full object-cover"
+          fallbackClassName="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-contrast"
+        />
+        <span className="min-w-0">
+          <span className="block text-base font-semibold leading-tight text-text">{testimonial.name}</span>
+          {testimonial.role ? (
+            <span className="mt-1 block text-sm leading-snug text-text-muted">{testimonial.role}</span>
+          ) : null}
+        </span>
+      </figcaption>
+    </figure>
   );
 });
 
-/* ═══════════════════════════════════════════════════════════════
- * TestimonialMarquee - horizontal scroll container
- *
- * Shows only the actual testimonials received from the API / fallback.
- * No auto-scroll, no infinite duplication.
- * On desktop: scrollable row with arrow buttons when overflow detected.
- * On mobile: native horizontal swipe.
- * ═══════════════════════════════════════════════════════════════ */
-const TestimonialMarquee = memo(function TestimonialMarquee({
+const ARROW_BUTTON =
+  "inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-soft bg-surface text-text shadow-sm transition-colors hover:border-accent/40 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:pointer-events-none disabled:opacity-40";
+
+const ClientTestimonials = memo(function ClientTestimonials({
   testimonials,
 }: {
   testimonials: Testimonial[];
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const [showArrows, setShowArrows] = useState(false);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
+  const [index, setIndex] = useState(0);
+  const count = testimonials.length;
+  const many = count > 1;
 
-  const checkOverflow = useCallback(() => {
+  /** One card plus the gap: how far a single arrow press moves the row. */
+  const stepWidth = useCallback(() => {
     const el = trackRef.current;
-    if (!el) return;
-    const hasOverflow = el.scrollWidth > el.clientWidth + 1;
-    setShowArrows(hasOverflow);
-    setCanScrollLeft(el.scrollLeft > 1);
-    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 1);
+    const first = el?.firstElementChild as HTMLElement | null;
+    if (!el || !first) return 0;
+    return first.offsetWidth + (parseFloat(getComputedStyle(el).columnGap) || 0);
   }, []);
 
   useEffect(() => {
-    checkOverflow();
     const el = trackRef.current;
-    if (!el) return;
-    el.addEventListener('scroll', checkOverflow, { passive: true });
-    window.addEventListener('resize', checkOverflow);
-    return () => {
-      el.removeEventListener('scroll', checkOverflow);
-      window.removeEventListener('resize', checkOverflow);
+    if (!el || !many) return;
+    const onScroll = () => {
+      const step = stepWidth();
+      if (step <= 0) return;
+      // The last card is narrower than the row (the next one peeks), so the
+      // row can end before it reaches a whole step: count the end as "last".
+      const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 2;
+      setIndex(atEnd ? count - 1 : Math.min(count - 1, Math.round(el.scrollLeft / step)));
     };
-  }, [checkOverflow, testimonials]);
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => el.removeEventListener("scroll", onScroll);
+  }, [many, count, stepWidth]);
 
-  const handleArrowClick = useCallback((direction: "left" | "right") => {
+  const go = useCallback((dir: -1 | 1) => {
     const el = trackRef.current;
     if (!el) return;
-    const CARD_WIDTH = 320;
-    el.scrollBy({
-      left: direction === "left" ? -CARD_WIDTH : CARD_WIDTH,
-      behavior: "smooth",
-    });
-  }, []);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ left: dir * stepWidth(), behavior: reduce ? "auto" : "smooth" });
+  }, [stepWidth]);
+
+  const controls = many ? (
+    <div className="flex items-center gap-2.5">
+      <button type="button" onClick={() => go(-1)} disabled={index === 0} aria-label="Previous testimonial" className={ARROW_BUTTON}>
+        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+      </button>
+      <button type="button" onClick={() => go(1)} disabled={index >= count - 1} aria-label="Next testimonial" className={ARROW_BUTTON}>
+        <ChevronRight className="h-4 w-4" aria-hidden="true" />
+      </button>
+      <p className="m-0 ml-1.5 text-sm tabular-nums text-text-muted" aria-live="polite">
+        {index + 1} / {count}
+      </p>
+    </div>
+  ) : null;
 
   return (
-    <div
-      className="relative"
-      aria-label="Client testimonials"
-    >
-      {/* Left arrow */}
-      {showArrows && canScrollLeft && (
-        <button
-          type="button"
-          onClick={() => handleArrowClick("left")}
-          className="absolute left-2 top-1/2 -translate-y-1/2 z-10 size-9 rounded-full bg-white/90 dark:bg-surface-soft/90 shadow-lg border border-gray-200 dark:border-border-strong flex items-center justify-center hover:bg-white dark:hover:bg-page-strong transition-colors"
-          aria-label="Previous testimonials"
-        >
-          <ChevronLeft className="w-4 h-4 text-gray-700 dark:text-gray-200" />
-        </button>
-      )}
+    <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:gap-12 lg:gap-16">
+      <div className="flex flex-col gap-6" data-reveal>
+        <div>
+          <h2 className="text-[clamp(1.5rem,4vw,2.5rem)] font-semibold leading-tight tracking-tight text-text text-balance">
+            What our clients say
+          </h2>
+          <p className="mt-3 max-w-[34ch] text-base leading-relaxed text-text-muted">
+            What working with us was like, in our clients&apos; own words.
+          </p>
+        </div>
+        {controls ? <div className="hidden md:block">{controls}</div> : null}
+      </div>
 
-      {/* Right arrow */}
-      {showArrows && canScrollRight && (
-        <button
-          type="button"
-          onClick={() => handleArrowClick("right")}
-          className="absolute right-2 top-1/2 -translate-y-1/2 z-10 size-9 rounded-full bg-white/90 dark:bg-surface-soft/90 shadow-lg border border-gray-200 dark:border-border-strong flex items-center justify-center hover:bg-white dark:hover:bg-page-strong transition-colors"
-          aria-label="Next testimonials"
+      <div className="min-w-0">
+        <div
+          ref={trackRef}
+          role={many ? "region" : undefined}
+          aria-roledescription={many ? "carousel" : undefined}
+          aria-label="Client testimonials"
+          tabIndex={many ? 0 : undefined}
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto scrollbar-none rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
-          <ChevronRight className="w-4 h-4 text-gray-700 dark:text-gray-200" />
-        </button>
-      )}
-
-      <div
-        ref={trackRef}
-        className="flex overflow-x-auto scrollbar-none select-none touch-pan-y gap-4 px-1"
-        style={{ scrollSnapType: "x mandatory", WebkitOverflowScrolling: "touch" }}
-      >
-        {testimonials.map((testimonial, index) => (
-          <div
-            key={`${testimonial.id}-${index}`}
-            className="flex-none w-[280px] md:w-80"
-            style={{ scrollSnapAlign: "start" }}
-          >
-            <TestimonialCard testimonial={testimonial} />
-          </div>
-        ))}
+          {testimonials.map((testimonial, i) => (
+            <div
+              key={`${testimonial.id}-${i}`}
+              role={many ? "group" : undefined}
+              aria-roledescription={many ? "slide" : undefined}
+              aria-label={many ? `${i + 1} of ${count}` : undefined}
+              className={cn("flex-none snap-start", many ? "w-[88%] md:w-[calc(100%-3.5rem)]" : "w-full")}
+            >
+              <TestimonialCard testimonial={testimonial} />
+            </div>
+          ))}
+        </div>
+        {controls ? <div className="mt-5 md:hidden">{controls}</div> : null}
       </div>
     </div>
   );
@@ -628,13 +646,8 @@ export function ServicePackagesSection({
         <Container>
           {/* ─── Social Proof ─── */}
           {testimonials.length > 0 && (
-            <div className="mb-8 md:mb-12">
-              <div className="mb-6 md:mb-8" data-reveal>
-                <h2 className="text-[clamp(1.5rem,4vw,2.5rem)] font-semibold leading-tight tracking-tight text-text">
-                  What our clients say
-                </h2>
-              </div>
-              <TestimonialMarquee testimonials={testimonials} />
+            <div className="mb-16 md:mb-24">
+              <ClientTestimonials testimonials={testimonials} />
             </div>
           )}
 

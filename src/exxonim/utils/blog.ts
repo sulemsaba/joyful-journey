@@ -46,6 +46,17 @@ export function formatBlogDate(date: string) {
 }
 
 /** Extracts initials from an author name (up to 2 words). E.g., "John Smith" → "JS". */
+/**
+ * The cover credit as readers see it. A credit that already says what it is
+ * ("Photo by Jane Doe on Unsplash", "Source: TRA") shows as typed; a bare name
+ * gets "Photo: " in front so it still reads as a credit.
+ */
+export function coverCreditLine(credit?: string) {
+  const c = (credit ?? "").trim();
+  if (!c) return "";
+  return /^(photo|image|illustration|picture|source|credit|courtesy|\u00a9|\(c\))/i.test(c) ? c : `Photo: ${c}`;
+}
+
 export function getAuthorInitials(name: string) {
   return name
     .split(/\s+/)

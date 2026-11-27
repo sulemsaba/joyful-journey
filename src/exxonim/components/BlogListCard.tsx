@@ -1,7 +1,8 @@
 import { memo } from "react";
 import { resourceArticlePath } from "@/exxonim/routes";
 import type { BlogPost } from "@/exxonim/types";
-import { formatBlogDate, getAuthorInitials } from "@/exxonim/utils/blog";
+import { formatBlogDate } from "@/exxonim/utils/blog";
+import { AuthorAvatar } from "./AuthorAvatar";
 import { SmartLink } from "./primitives/SmartLink";
 
 /**
@@ -62,21 +63,12 @@ export const BlogListCard = memo(function BlogListCard({ post }: { post: BlogPos
           {post.title}
         </h3>
         <div className="mt-auto flex min-w-0 items-center gap-1.5 pt-2 text-2xs">
-          {post.author?.avatarSrc ? (
-            <img
-              className="h-4 w-4 flex-none rounded-full object-cover"
-              src={post.author.avatarSrc}
-              alt=""
-              loading="lazy"
-            />
-          ) : (
-            <span
-              aria-hidden="true"
-              className="inline-flex h-4 w-4 flex-none items-center justify-center rounded-full bg-gradient-to-b from-accent/15 to-accent/30 text-2xs font-bold text-text"
-            >
-              {getAuthorInitials(authorName)}
-            </span>
-          )}
+          <AuthorAvatar
+            name={authorName}
+            src={post.author?.avatarSrc}
+            imgClassName="h-4 w-4 flex-none rounded-full object-cover"
+            fallbackClassName="inline-flex h-4 w-4 flex-none items-center justify-center rounded-full bg-gradient-to-b from-accent/15 to-accent/30 text-2xs font-bold text-text"
+          />
           <span className="truncate font-semibold text-text-muted">{authorName}</span>
           <span aria-hidden="true" className="text-text-soft">·</span>
           <span className="whitespace-nowrap text-text-soft">{formatBlogDate(post.publishedAt)}</span>

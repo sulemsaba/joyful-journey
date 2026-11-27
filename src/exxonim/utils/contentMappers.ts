@@ -103,6 +103,12 @@ export function mapBlogPost(post: ApiBlogPost): BlogPost {
     author: mapBlogAuthor(post.author),
     coverImageSrc: post.featured_image_url ?? undefined,
     coverAlt: post.cover_alt ?? undefined,
+    coverCredit: post.cover_credit?.trim() || undefined,
+    // Printed as a link, so anything but a plain web address is dropped here
+    // too (the backend already refuses it; this guards old snapshots).
+    coverCreditUrl: /^https?:\/\/\S+$/i.test(post.cover_credit_url?.trim() ?? "")
+      ? post.cover_credit_url!.trim()
+      : undefined,
     mediaLabel: post.media_label ?? post.title,
     featuredSlot: post.featured_slot ?? undefined,
     featuredOnHome: post.featured_on_home,
@@ -154,6 +160,7 @@ export function mapTestimonial(testimonial: ApiTestimonial): Testimonial {
     headline: testimonial.headline ?? "",
     support: testimonial.support ?? "",
     quote: testimonial.content,
+    rating: Math.min(5, Math.max(1, Math.round(Number(testimonial.rating) || 5))),
     name,
     role: testimonial.author_role ?? "",
     initials,

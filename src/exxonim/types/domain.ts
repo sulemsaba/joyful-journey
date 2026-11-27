@@ -140,6 +140,10 @@ export interface BlogPost {
   author?: BlogAuthor;
   coverImageSrc?: string;
   coverAlt?: string;
+  /** Who made the cover photo and where it is from ("Photo by Jane Doe on Unsplash"). */
+  coverCredit?: string;
+  /** The photo's page on its source site; only ever an http(s) address. */
+  coverCreditUrl?: string;
   mediaLabel: string;
   featuredSlot?: BlogFeaturedSlot;
   featuredOnHome: boolean;
@@ -157,7 +161,7 @@ export interface BlogPost {
  *   name:   required, max 50 characters. Backend rejects if exceeded.
  *   role:   required, max 80 characters. Backend rejects if exceeded.
  *   quote:  required, max 250 characters. Admin must shorten if too long - NO UI truncation.
- *   rating: always 5. Not stored in DB; rendered as ★★★★★ on the frontend.
+ *   rating: 1 to 5, set in the admin (defaults to 5); shown as filled stars.
  *   eyebrow: max 30 characters.
  *   sort_order: integer, controls display order. Lower = shown first.
  *   is_active: boolean, only active testimonials appear publicly.
@@ -174,6 +178,8 @@ export interface Testimonial {
   support: string;
   /** Max 250 chars. The testimonial quote text. Backend must reject if exceeded. */
   quote: string;
+  /** 1 to 5 stars, as set in the admin; 5 when absent. */
+  rating?: number;
   /** Max 50 chars. Full name of the person giving the testimonial. */
   name: string;
   /** Max 80 chars. Role/organization (e.g. "Operations Team, Utec Tanzania"). */
