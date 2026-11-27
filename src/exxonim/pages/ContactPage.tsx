@@ -2,7 +2,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Home, X } from "lucide-react";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { Fragment, useEffect, useMemo, useState, type FormEvent } from "react";
 import { cn } from "@/exxonim/utils/cn";
 import { Breadcrumb } from "@/exxonim/components/Breadcrumb";
 import { BusinessMap } from "@/exxonim/components/BusinessMap";
@@ -464,9 +464,9 @@ export function ContactPage() {
                       <span className="font-semibold text-text text-xs uppercase tracking-wider">Email</span>
                       <div className="mt-0.5 grid gap-0.5">
                         {emails.map((email) => (
-                          <a key={email} href={`mailto:${email}`} className="text-text-muted hover:text-accent transition-colors truncate">
+                          <Fragment key={email}><a href={`mailto:${email}`} className="text-text-muted hover:text-accent transition-colors truncate">
                             {email}
-                          </a>
+                          </a>{" "}</Fragment>
                         ))}
                       </div>
                     </div>

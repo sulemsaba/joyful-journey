@@ -18,18 +18,34 @@ type ViewTransitionDocument = Document & {
 /** Class on <html> while a theme view-transition is in flight (see globals.css). */
 const SWAP_CLASS = "theme-swapping";
 
+const DARK_FAVICON = "/branding/exxonim-favicon-dark-48.png";
+
 /**
  * Swap the active favicon by toggling the `disabled` property on the two
- * <link rel="icon"> tags declared in index.html. Disabled links are ignored
- * by the browser, so toggling which one is active switches the tab favicon
- * without a page reload. This is the technique that actually works in
- * Chrome/Firefox/Safari after page load.
+ * <link rel="icon"> tags. Disabled links are ignored by the browser, so
+ * toggling which one is active switches the tab favicon without a page
+ * reload. This is the technique that actually works in Chrome/Firefox/Safari
+ * after page load.
+ *
+ * Only the teal icon is in index.html's markup; the white one is added when
+ * the browser is dark (at load by the inline script there, or here if the
+ * browser turns dark later). Declaring both in the markup let Google pick the
+ * white one, which showed as a blank white dot in search results.
  */
 function syncFaviconToBrowserTheme() {
   if (typeof window === "undefined" || !window.matchMedia) return;
   const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
   const light = document.getElementById("favicon-light") as HTMLLinkElement | null;
-  const dark = document.getElementById("favicon-dark") as HTMLLinkElement | null;
+  let dark = document.getElementById("favicon-dark") as HTMLLinkElement | null;
+  if (isDark && !dark && light) {
+    dark = document.createElement("link");
+    dark.rel = "icon";
+    dark.type = "image/png";
+    dark.setAttribute("sizes", "48x48");
+    dark.href = DARK_FAVICON;
+    dark.id = "favicon-dark";
+    light.after(dark);
+  }
   if (light) light.disabled = isDark;
   if (dark) dark.disabled = !isDark;
 }

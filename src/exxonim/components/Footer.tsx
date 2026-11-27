@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { Container } from './primitives/Container'
 import { SmartLink } from './primitives/SmartLink'
 import { routes } from '@/exxonim/routes'
@@ -227,9 +228,9 @@ export function Footer({ brand, company: _company, footer: _footer }: FooterProp
                   </svg>
                   <div className="grid gap-0.5">
                     {(_company.emails ?? []).map((email) => (
-                      <a key={email} href={`mailto:${email}`} className="inline-block py-1 text-footer-text text-xs hover:text-footer-heading transition-colors duration-200">
+                      <Fragment key={email}><a href={`mailto:${email}`} className="inline-block py-1 text-footer-text text-xs hover:text-footer-heading transition-colors duration-200">
                         {email}
-                      </a>
+                      </a>{" "}</Fragment>
                     ))}
                   </div>
                 </div>
@@ -269,9 +270,9 @@ export function Footer({ brand, company: _company, footer: _footer }: FooterProp
                 </svg>
                 <div className="grid gap-0.5">
                   {(_company.emails ?? []).map((email) => (
-                    <a key={email} href={`mailto:${email}`} className="inline-block py-1 text-footer-text text-sm hover:text-footer-heading transition-colors duration-200">
+                    <Fragment key={email}><a href={`mailto:${email}`} className="inline-block py-1 text-footer-text text-sm hover:text-footer-heading transition-colors duration-200">
                       {email}
-                    </a>
+                    </a>{" "}</Fragment>
                   ))}
                 </div>
               </li>

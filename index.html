@@ -14,7 +14,7 @@
     <meta property="og:image" content="https://consult.exxonim.tz/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Exxonim Consult — Business Setup, Compliance & Permits in Tanzania" />
+    <meta property="og:image:alt" content="Exxonim Consult - Business Setup, Compliance & Permits in Tanzania" />
     <meta property="og:locale" content="en_TZ" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@exxonim" />
@@ -32,7 +32,7 @@
          the toggle keeps it, because that choice is what localStorage holds.
          BEFORE first paint, preventing a flash of the wrong theme.
          This ensures the correct logo shows instantly (CSS uses html[data-theme]
-         for logo visibility — no React dependency).
+         for logo visibility - no React dependency).
          First-time visitors (no saved theme) get light, the primary design
          system. -->
     <script>
@@ -47,27 +47,24 @@
          browser. The root file still answers crawlers; the links below own the
          tab. -->
 
-    <!-- Favicons: both light and dark are declared; useTheme.ts toggles the
-         disabled attribute on the wrong one to switch the active favicon
-         when the user changes their browser/OS theme. This follows
-         prefers-color-scheme, which is the browser's own appearance setting,
-         not the light/dark toggle on the site itself.
-         Both 48px files were previously generated from the light artwork, so
-         they were identical and the toggle swapped one icon for a copy of
-         itself; the dark one is now built from the dark artwork. -->
+    <!-- Favicons. Only the teal icon is in the markup. The white one for dark
+         browser tabs is added by the script below, and only when the browser
+         is dark. Both used to be declared here, the white one marked
+         `disabled`, but Google's favicon reader ignores `disabled` and picked
+         the white icon, which Google then drew on its own white circle: a
+         blank white dot beside every search result. Google reads the page as
+         a light browser, so it now only ever finds the teal icon.
+         useTheme.ts keeps the tab in step if the browser changes appearance
+         later, toggling `disabled` on the pair (and adding the white one if
+         it was not added at load). It follows prefers-color-scheme, the
+         browser's own appearance setting, not the site's light/dark toggle. -->
     <link rel="icon" type="image/png" sizes="48x48" href="/branding/exxonim-favicon-light-48.png" id="favicon-light" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/branding/exxonim-favicon-dark-48.png" id="favicon-dark" disabled />
     <link rel="apple-touch-icon" sizes="180x180" href="/branding/exxonim-favicon-light-48.png" />
 
-    <!-- Pick the tab icon before first paint. The markup above has to commit to
-         one of the two, and it commits to light; useTheme.ts only corrects that
-         once React has mounted, so a dark browser showed the light icon first
-         and swapped afterwards. This runs immediately after the links exist,
-         so the right one is chosen straight away. It reads
-         prefers-color-scheme, the browser's own appearance setting, and not
-         the light/dark toggle on the site. -->
+    <!-- Pick the tab icon before first paint, so a dark browser never shows
+         the teal icon first and swaps afterwards. -->
     <script>
-      (function(){try{var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var l=document.getElementById('favicon-light'),k=document.getElementById('favicon-dark');if(l)l.disabled=!!d;if(k)k.disabled=!d}catch(e){}})()
+      (function(){try{if(!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches))return;var l=document.getElementById('favicon-light'),k=document.createElement('link');k.rel='icon';k.type='image/png';k.setAttribute('sizes','48x48');k.href='/branding/exxonim-favicon-dark-48.png';k.id='favicon-dark';l.parentNode.insertBefore(k,l.nextSibling);l.disabled=true}catch(e){}})()
     </script>
 
     <!-- PWA: installable web app manifest + theme-color. theme-color tints the
@@ -118,7 +115,7 @@
 
       /* Toggle by display (not opacity) so only ONE logo is ever in the layout.
          The theme is fixed by the blocking script before this paints, so there's
-         no swap — and no chance of both flashing at once. */
+         no swap - and no chance of both flashing at once. */
       .boot-loader__favicon img.sk-logo-light { display: block; }
       .boot-loader__favicon img.sk-logo-dark  { display: none; }
       html[data-theme="dark"] .boot-loader__favicon img.sk-logo-light { display: none; }
@@ -145,7 +142,7 @@
       @keyframes boot-fade-in {
         /* Opacity-only: a translateY here made the logo visibly slide ~4px as it
            faded in (janky because the JS bundle loads at the same moment). No
-           movement now — it just fades. */
+           movement now - it just fades. */
         from { opacity: 0; }
         to { opacity: 1; }
       }
@@ -196,7 +193,7 @@
         align-items: center;
         justify-content: center;
         /* System font (not Geist): the pre-React loader must not wait on an async
-           webfont — when Geist swapped in, the text height changed and re-centred
+           webfont - when Geist swapped in, the text height changed and re-centred
            the flex column, nudging the logo down ~6px. */
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         font-size: 0.8125rem;
@@ -245,7 +242,7 @@
       }
     </style>
 
-    <!-- Local business structured data — static so non-JS social/search crawlers
+    <!-- Local business structured data - static so non-JS social/search crawlers
          see it (local/geo SEO: address, geo, area served, opening hours). -->
     <script type="application/ld+json">
     {
@@ -256,7 +253,7 @@
       "url": "https://consult.exxonim.tz/",
       "image": "https://consult.exxonim.tz/og-image.png",
       "logo": "https://consult.exxonim.tz/branding/exxonim-favicon-light-48.png",
-      "description": "Company registration, TIN, licensing, work permits, NGO registration, statutory filing and annual compliance in Tanzania — handled end to end.",
+      "description": "Company registration, TIN, licensing, work permits, NGO registration, statutory filing and annual compliance in Tanzania - handled end to end.",
       "telephone": "+255794689099",
       "email": "info@exxonim.tz",
       "priceRange": "$$",
@@ -308,11 +305,11 @@
           <span>.</span><span>.</span><span>.</span>
         </span>
       </div>
-      <p class="boot-loader__timeout">Taking longer than expected —<button type="button" class="boot-loader__reload" onclick="window.location.reload()">Reload</button></p>
+      <p class="boot-loader__timeout">Taking longer than expected.<button type="button" class="boot-loader__reload" onclick="window.location.reload()">Reload</button></p>
     </div>
     <!-- Timeout: show message + manual Reload after 10 seconds if React still
          hasn't mounted. No auto-reload: if startup is genuinely stuck (JS error,
-         network failure), reloading just replays the same failure — the visitor
+         network failure), reloading just replays the same failure - the visitor
          decides when to retry. -->
     <script>
       (function(){
