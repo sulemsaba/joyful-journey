@@ -86,6 +86,7 @@ import { buildResourcesBlogLayout, formatBlogDate, getBlogSearchText, getVisible
 import { AuthorAvatar } from "@/exxonim/components/AuthorAvatar";
 import { Button } from "@/exxonim/components/primitives/Button";
 import { useViewportPreloadMany } from "@/exxonim/hooks/useViewportPreload";
+import { PostArt } from "@/exxonim/components/PostArt";
 
 const INITIAL_VISIBLE_COUNT = 9;
 type ActiveCategory = BlogCategoryId | "all";
@@ -524,15 +525,8 @@ export function ResourcesPage() {
                     aria-label={heroPost!.title}
                     className="group relative isolate flex aspect-[16/10] flex-col justify-end overflow-hidden rounded-2xl bg-surface-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:aspect-[5/4]"
                   >
-                    {/* branded monogram sits underneath a missing/failed cover */}
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 -z-[2] grid place-items-center bg-[radial-gradient(circle_at_18%_20%,var(--color-accent-soft-strong),transparent_30%),radial-gradient(circle_at_85%_85%,var(--color-surface-elevated),transparent_26%),linear-gradient(150deg,var(--color-accent-soft),var(--color-page-strong))]"
-                    >
-                      <span className="grid h-16 w-16 place-items-center rounded-2xl border border-border-soft bg-surface/60 text-2xl font-bold text-accent">
-                        E
-                      </span>
-                    </span>
+                    {/* the post's own drawn cover sits underneath a missing/failed photo */}
+                    <PostArt post={heroPost!} variant="hero" className="-z-[2]" />
                     {heroMediaSrc ? (
                       <img
                         className="absolute inset-0 -z-[1] h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -541,15 +535,14 @@ export function ResourcesPage() {
                         loading="lazy"
                         decoding="async"
                         onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.src = "/fallback-blog-image.svg";
+                          e.currentTarget.style.display = "none";
                         }}
                       />
                     ) : null}
                     {/* dark scrim so the overlaid text stays legible on any cover */}
                     <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
                     {heroPost!.category?.label ? (
-                      <span className="absolute left-4 top-4 z-[1] inline-flex items-center rounded-full bg-accent px-3 py-1 text-2xs font-bold uppercase tracking-[0.12em] text-accent-contrast shadow-sm">
+                      <span className="absolute left-4 top-4 z-[1] inline-flex items-center rounded-full bg-accent px-3 py-1 text-2xs font-bold uppercase tracking-[0.12em] text-accent-contrast shadow-sm ring-1 ring-white/25">
                         {heroPost!.category.label}
                       </span>
                     ) : null}

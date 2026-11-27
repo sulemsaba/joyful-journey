@@ -4,6 +4,7 @@ import type { BlogPost } from "@/exxonim/types";
 import { formatBlogDate } from "@/exxonim/utils/blog";
 import { AuthorAvatar } from "./AuthorAvatar";
 import { SmartLink } from "./primitives/SmartLink";
+import { PostArt } from "./PostArt";
 
 /**
  * BlogListCard - a horizontal "list row" blog card: rounded thumbnail on the
@@ -18,20 +19,13 @@ import { SmartLink } from "./primitives/SmartLink";
  * stretches to it (title pinned top, meta pinned bottom via `mt-auto`) so the
  * title lines up with the thumbnail's top and the meta with its bottom.
  *
- * IMAGES: no cover, or a cover that fails to load, falls back to
- * /fallback-blog-image.svg (same as ResourcesPage and ResourceArticlePage).
+ * IMAGES: no cover, or a cover that fails to load, shows the post's own
+ * drawn cover (PostArt) underneath, the same as every other post surface.
  */
 function ListThumb({ post }: { post: BlogPost }) {
   return (
     <div className="relative aspect-square w-full self-start overflow-hidden rounded-xl bg-surface-soft">
-      <span
-        aria-hidden="true"
-        className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_18%_20%,var(--color-accent-soft-strong),transparent_30%),radial-gradient(circle_at_85%_85%,var(--color-surface-elevated),transparent_26%),linear-gradient(150deg,var(--color-accent-soft),var(--color-page-strong))]"
-      >
-        <span className="grid h-9 w-9 place-items-center rounded-lg border border-border-soft bg-surface/60 text-sm font-bold text-accent">
-          E
-        </span>
-      </span>
+      <PostArt post={post} variant="thumb" />
       {post.coverImageSrc ? (
         <img
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -39,8 +33,7 @@ function ListThumb({ post }: { post: BlogPost }) {
           alt=""
           loading="lazy"
           onError={(e) => {
-            e.currentTarget.onerror = null;
-            e.currentTarget.src = "/fallback-blog-image.svg";
+            e.currentTarget.style.display = "none";
           }}
         />
       ) : null}

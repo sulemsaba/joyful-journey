@@ -106,6 +106,7 @@ import { siteOrigin } from "@/exxonim/seo/constants";
 import { Button } from "@/exxonim/components/primitives/Button";
 import { SmartLink } from "@/exxonim/components/primitives/SmartLink";
 import { BlogListCard } from "@/exxonim/components/BlogListCard";
+import { PostArt } from "@/exxonim/components/PostArt";
 
 /** Renders BlogPosting JSON-LD structured data for Google rich results. */
 function ArticleStructuredData({ post }: { post: BlogPost }) {
@@ -527,30 +528,28 @@ export function ResourceArticlePage({ slug }: ResourceArticlePageProps) {
                        *  - BACKEND: Recommend 16:9 aspect ratio, min 1200×675px, WebP.
                        */}
                       <figure className="m-0 mb-8">
-                      <div className="relative w-full rounded-lg overflow-hidden">
+                      {/* The post's own drawn cover (PostArt) sits underneath, so a
+                          post with no photo, or a photo that fails to load, still
+                          opens on a designed cover rather than an empty box. A
+                          drawn cover is a short band: it marks the article without
+                          pushing the first paragraph below the fold the way a
+                          full height photo can afford to. */}
+                      <div className={`relative w-full rounded-lg overflow-hidden ${post.coverImageSrc ? "h-[250px] sm:h-[350px] lg:h-[460px]" : "h-[160px] sm:h-[200px] lg:h-[240px]"}`}>
+                        <PostArt post={post} variant="banner" />
                         {post.coverImageSrc ? (
                           <>
                             <img
                               src={post.coverImageSrc}
                               alt={post.coverAlt ?? post.title}
-                              className="w-full h-[250px] sm:h-[350px] lg:h-[460px] object-cover"
+                              className="absolute inset-0 w-full h-full object-cover"
                               loading="eager"
                               onError={(e) => {
-                                e.currentTarget.onerror = null;
-                                e.currentTarget.src = "/fallback-blog-image.svg";
+                                e.currentTarget.style.display = "none";
                               }}
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent pointer-events-none" />
                           </>
-                        ) : (
-                          <div className="w-full h-[250px] sm:h-[350px] lg:h-[460px] flex items-center justify-center bg-[radial-gradient(circle_at_15%_18%,var(--color-accent-soft-strong),transparent_28%),radial-gradient(circle_at_88%_82%,var(--color-surface-elevated),transparent_24%),linear-gradient(150deg,var(--color-accent-soft),var(--color-page-strong))]">
-                            <span className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-accent/10 text-accent">
-                              <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                              </svg>
-                            </span>
-                          </div>
-                        )}
+                        ) : null}
                       </div>
                       {/* Photo credit, typed by staff in the blog editor when the
                           cover came from someone else (Unsplash, Pexels...). */}

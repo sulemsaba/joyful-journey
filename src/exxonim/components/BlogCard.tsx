@@ -3,6 +3,7 @@ import { resourceArticlePath } from "@/exxonim/routes";
 import type { BlogPost } from "@/exxonim/types";
 import { formatBlogDate } from "@/exxonim/utils/blog";
 import { AuthorAvatar } from "./AuthorAvatar";
+import { PostArt } from "./PostArt";
 import { SmartLink } from "./primitives/SmartLink";
 
 /**
@@ -21,8 +22,8 @@ import { SmartLink } from "./primitives/SmartLink";
  *   - Footer pinned with `mt-auto` → the author + "Read" row lines up across
  *     every card.
  *
- * IMAGES - when a post has no cover, OR the cover URL fails to load, a branded
- * monogram placeholder shows instead of a broken-image glyph (the placeholder
+ * IMAGES - when a post has no cover, OR the cover URL fails to load, the
+ * post's own drawn cover (PostArt) shows instead of a broken-image glyph (it
  * sits underneath and the <img> hides itself onError).
  */
 
@@ -30,14 +31,7 @@ function BlogCardMedia({ post }: { post: BlogPost }) {
   const categoryLabel = post.category?.label;
   return (
     <div className="relative isolate aspect-[4/3] overflow-hidden bg-surface-soft">
-      <span
-        aria-hidden="true"
-        className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_18%_20%,var(--color-accent-soft-strong),transparent_30%),radial-gradient(circle_at_85%_85%,var(--color-surface-elevated),transparent_26%),linear-gradient(150deg,var(--color-accent-soft),var(--color-page-strong))]"
-      >
-        <span className="grid h-[52px] w-[52px] place-items-center rounded-2xl border border-border-soft bg-surface/60 text-xl font-bold tracking-tight text-accent">
-          E
-        </span>
-      </span>
+      <PostArt post={post} variant="card" />
       {post.coverImageSrc ? (
         <img
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
@@ -50,7 +44,7 @@ function BlogCardMedia({ post }: { post: BlogPost }) {
         />
       ) : null}
       {categoryLabel ? (
-        <span className="absolute left-3.5 top-3.5 z-[2] inline-flex items-center rounded-full bg-accent px-3 py-1 text-2xs font-bold uppercase tracking-[0.12em] text-accent-contrast shadow-sm">
+        <span className="absolute left-3.5 top-3.5 z-[2] inline-flex items-center rounded-full bg-accent px-3 py-1 text-2xs font-bold uppercase tracking-[0.12em] text-accent-contrast shadow-sm ring-1 ring-white/25">
           {categoryLabel}
         </span>
       ) : null}
